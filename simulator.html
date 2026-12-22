@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Симулятор воронки v2 · Рустам Усманов · Клуб «Порция жизни»</title>
+<title>Симулятор воронки v19 · Рустам Усманов · Клуб «Порция жизни»</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -466,7 +466,7 @@
     <span class="brand-pill">Симулятор пути клиента</span>
     <div>
       <div class="topbar-title">Путь клиента глазами 50+ · Рустам Усманов («Порция жизни»)</div>
-      <div class="topbar-sub">Живые фото Рустама · единый Telegram-клуб · накопительная лента чата · честная развилка ?start=pay</div>
+      <div class="topbar-sub">v19 · Чат в Telegram-клубе · эфиры и записи Kinescope (1 клик без VPN) · честная развилка ?start=pay</div>
     </div>
   </div>
   <div class="topbar-actions">
@@ -526,11 +526,11 @@ const SVG = {
 };
 
 const ROUTES = [
-  { id: "ig-reels", name: "Instagram Reels", sub: "Коммент → Директ (1 кнопка) → ТГ-бот → Клуб", badge: "524k + 45k · Главный кран", badgeClass: "b-hot", color: "#E4405F", ico: "IG", start: "ig_reels" },
+  { id: "ig-reels", name: "Instagram Reels", sub: "Коммент → Директ (1 кнопка) → ТГ-бот → Клуб", badge: "524,8k + 45k · 66,8% вне РФ", badgeClass: "b-hot", color: "#E4405F", ico: "IG", start: "ig_reels" },
   { id: "ig-stories", name: "IG Stories + Шапка", sub: "Стикер / Слово / Шапка → Сайт → Сразу оплата", badge: "Быстрый вход 3 клика", badgeClass: "b-rf", color: "#C13584", ico: "ST", start: "ig_stories" },
-  { id: "yt-shorts", name: "YouTube Shorts → Горизонт", sub: "Связанное видео → Комменты → Запустить → 4 боли", badge: "348k · до 1,26 млн", badgeClass: "b-hot", color: "#FF0000", ico: "YT", start: "yt_shorts" },
-  { id: "yt-community", name: "YouTube «Сообщество»", sub: "Опрос → Прямая ссылка (1 клик)", badge: "Апгрейд 2026", badgeClass: "b-fix", color: "#CC0000", ico: "ОП", start: "yt_community" },
-  { id: "fb-flow", name: "Facebook (15 € · Мир)", sub: "Reels / Stories / Запросы Messenger → @Tribute", badge: "322k · 89% вне РФ", badgeClass: "b-eu", color: "#0866FF", ico: "FB", start: "fb_reels" },
+  { id: "yt-shorts", name: "YouTube Shorts → Горизонт", sub: "Связанное видео → Описание → Запустить → 4 боли", badge: "348k · до 1,26 млн", badgeClass: "b-hot", color: "#FF0000", ico: "YT", start: "yt_shorts" },
+  { id: "yt-community", name: "YouTube «Сообщество»", sub: "Опрос → Прямая ссылка (1 клик)", badge: "Опция · 1 тест", badgeClass: "b-fix", color: "#CC0000", ico: "ОП", start: "yt_community" },
+  { id: "fb-flow", name: "Facebook (15 € · Мир)", sub: "Reels (Meta API) / Stories / Messenger → @Tribute", badge: "322,8k · 92,9% вне РФ", badgeClass: "b-eu", color: "#0866FF", ico: "FB", start: "fb_reels" },
   { id: "ok-flow", name: "Одноклассники", sub: "Чистое видео → Шапка группы → Сайт", badge: "550k охват · 50+ РФ", badgeClass: "b-fix", color: "#EE8208", ico: "OK", start: "ok_video" },
   { id: "pin-flow", name: "Pinterest", sub: "Пин (Claim-домен) → «Перейти» → Сайт", badge: "30,9k · 1,2 млн показов", badgeClass: "b-rf", color: "#BD081C", ico: "PN", start: "pin_screen" },
   { id: "max-flow", name: "MAX (без VPN)", sub: "Пост с ссылкой + мультизакреп → Сайт", badge: "4,5k · РФ без VPN", badgeClass: "b-rf", color: "#5B5BFF", ico: "MX", start: "max_screen" },
@@ -697,8 +697,8 @@ const SCREENS = {
       : "Шаг 2: Подписка подтверждена (24ч окно открыто!) → 1 URL-кнопка",
     status: "light",
     home: "light",
-    see: "Если зритель из Reels ещё НЕ подписан на @usmanovv.rr, бот сначала просит подписаться и нажать «Я подписался», это выводит чат из «Запросов», растит блог 524k и открывает 24-часовое окно дожима в Директе. Подписанным кнопка приходит сразу.",
-    why: "Автопроверка подписки на @usmanovv.rr решает 2 задачи сразу: (1) растит базу 524k, (2) активирует 24ч окно дожима в Директе IG (внутри него работает Страховка переходов +30 мин / 18ч!).",
+    see: "Если зритель из Reels ещё НЕ подписан на @usmanovv.rr, бот сначала просит подписаться и нажать «Я подписался», это выводит чат из «Запросов», растит блог 524,8k и открывает 24-часовое окно дожима в Директе. Подписанным кнопка приходит сразу.",
+    why: "Автопроверка подписки на @usmanovv.rr растит базу и активирует 24ч окно дожима в Директе. По тематическим кодовым словам (Спина, Шея, Суставы, Зарядка) нужный урок выдаётся сразу без экрана выбора из 4 кнопок; меню из 4 кнопок только для общих входов (YouTube, шапка, старый бот, слова вроде «хочу»). Сами лид-магниты на старте остаются сжатыми видео (20-30 МБ) прямо в ТГ-боте.",
     risk: "Если слать ссылку не-подписчику сразу в «Запросы» без этого шага, Instagram блокирует клик и человек 50+ закрывает чат.",
     defaultNext: () => {
       if (!state.igSubscribed) { state.igSubscribed = true; render(); }
@@ -750,7 +750,7 @@ const SCREENS = {
                 <img src="${IMG_AVATAR}" class="ava-img" style="width:26px;height:26px;" />
                 <div style="max-width:84%;background:#efefef;border-radius:18px;overflow:hidden;border:1px solid #e2e8f0;">
                   <div style="padding:11px 13px;font-size:13px;line-height:1.42;color:#0f172a;">
-                    Спасибо! Держите бесплатный комплекс <b>«${p.code}»</b> (7 мин). Нажмите кнопку ниже, там же проходят живые эфиры клуба:
+                    Спасибо! Держите бесплатный комплекс <b>«${p.code}»</b> (7 мин). Нажмите кнопку ниже, там же чат клуба и ссылки на живые эфиры:
                   </div>
                   <div class="tap-target" onclick="openTgBot('tag')" style="background:#fff;border-top:1px solid #e2e8f0;padding:11px;text-align:center;font-size:13.5px;font-weight:700;color:#26A5E4;">Смотреть в Telegram</div>
                 </div>
@@ -985,20 +985,20 @@ const SCREENS = {
   },
 
   yt_horizontal: {
-    crumb: "YT Горизонт + Закреп",
+    crumb: "YT Горизонт + Описание",
     stage: "Зона 1 · Горизонтальное видео (2-3 мин)",
-    title: () => !state.ytCommentsOpen ? "Видео 2-3 мин → раскрываем блок «Комментарии»" : "Закреплённый комментарий: 1) ТГ-бот · 2) Сайт",
+    title: () => !state.ytCommentsOpen ? "Видео 2-3 мин (прогрев) → первые 2 строки описания" : "Описание под видео (+ дубль в закрепе): ТГ-бот и Сайт",
     status: "dark",
     home: "light",
-    see: "В реальном YouTube на телефоне закреплённый комментарий сначала свёрнут в 1 строку под описанием видео. Зритель жмёт на неё, и открываются две чистые кликабельные ссылки.",
-    why: "Показали реальный шаг раскрытия комментариев: поэтому Рустам в видео должен прямо сказать «Нажмите на строчку Комментарии прямо под этим видео». Без сокращателей bit.ly!",
-    risk: "1-я ссылка ведёт в ТГ-бот БЕЗ тега боли → после «Запустить» зритель сам выбирает 1 из 4 кнопок боли. 2-я ссылка, сразу на Одностраничник.",
+    see: "В самом видео 2-3 мин уже идёт мягкий прогрев на живые онлайн-тренировки. Главный акцент: первые 2 строки описания под видео (на телефоне раскрываются тапом по «…ещё»). Закреплённый комментарий ставим дублем: в длинных видео кликаются оба, в отличие от Shorts.",
+    why: "Ссылки в первых 2 строках описания сразу на виду и не теряются среди комментов, а закреплённый комментарий страхует тех, кто по привычке листает вниз. Без сокращателей bit.ly!",
+    risk: "1-я ссылка ведёт в ТГ-бот БЕЗ тега боли → после «Запустить» зритель сам выбирает 1 из 4 кнопок боли. 2-я ссылка сразу на Одностраничник.",
     defaultNext: () => {
       if (!state.ytCommentsOpen) { state.ytCommentsOpen = true; render(); }
       else openTgBot("choose");
     },
     actions: () => !state.ytCommentsOpen
-      ? [{ label: "1) Нажать на свёрнутую строку «Комментарии» →", fn: () => { state.ytCommentsOpen = true; render(); } }]
+      ? [{ label: "1) Раскрыть «Описание под видео» (…ещё) →", fn: () => { state.ytCommentsOpen = true; render(); } }]
       : [
           { label: "2а) Главная ссылка → ТГ-бот (кнопка Запустить → 4 боли)", fn: () => openTgBot("choose") },
           { label: "2б) Вторая ссылка → Одностраничник", alt: true, fn: () => go("onepager") }
@@ -1008,7 +1008,7 @@ const SCREENS = {
         <div style="height:202px;position:relative;background:#000;flex-shrink:0;">
           <img src="${IMG_WIDE}" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.86);" />
           <div style="position:absolute;bottom:14px;left:12px;right:12px;background:rgba(0,0,0,0.68);color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;text-align:center;">
-            «Нажмите на строчку Комментарии прямо под видео »
+            «Откройте описание прямо под видео, обе ссылки в первых 2 строках»
           </div>
           <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,0.25);">
             <div style="width:38%;height:100%;background:#ff0000;"></div>
@@ -1017,52 +1017,54 @@ const SCREENS = {
         ${!state.ytCommentsOpen ? `
           <div style="padding:12px 14px;flex:1;">
             <div style="font-size:15px;font-weight:800;line-height:1.28;">Бесплатные комплексы для спины, шеи и суставов + Клуб «Порция жизни»</div>
-            <div style="font-size:11.5px;color:#64748b;margin:4px 0 11px;">18 тыс. просмотров · 2 дня назад · <b>…ещё</b></div>
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #f1f5f9;border-bottom:1px solid #f1f5f9;margin-bottom:12px;">
+            <div style="font-size:11.5px;color:#64748b;margin:4px 0 9px;">18 тыс. просмотров · 2 дня назад · прогрев на живые тренировки 2-3 мин</div>
+            <div class="tap-target" onclick="state.ytCommentsOpen=true;render();" style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:12px;padding:10px 12px;margin-bottom:11px;">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;color:#1d4ed8;margin-bottom:4px;">
+                <span>Описание под видео (первые 2 строки)</span>
+                <span>…ещё ▾</span>
+              </div>
+              <div style="font-size:12px;color:#0f172a;line-height:1.38;">
+                1) Забрать бесплатную разминку: <b>t.me/porcia_zizni_bot?start=yt</b><br>
+                2) Клуб (РФ 1 500 ₽ · Мир 15 €): <b>porcia-life.com</b>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #f1f5f9;border-bottom:1px solid #f1f5f9;margin-bottom:10px;">
               <div style="display:flex;align-items:center;gap:9px;">
                 <img src="${IMG_AVATAR}" class="ava-img" style="width:34px;height:34px;" />
                 <div><div style="font-size:13px;font-weight:800;">Рустам Усманов</div><div style="font-size:11px;color:#64748b;">348 тыс. подписчиков</div></div>
               </div>
               <span style="background:#0f172a;color:#fff;font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:99px;">Подписаться</span>
             </div>
-            <div class="tap-target" onclick="state.ytCommentsOpen=true;render();" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:11px 12px;">
-              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:6px;">
-                <span>Комментарии <span style="color:#64748b;font-weight:600;">412</span></span>
-                <span style="color:#2563eb;">Раскрыть ▾</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;">
-                <img src="${IMG_AVATAR}" class="ava-img" style="width:24px;height:24px;" />
-                <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"> 1) Забрать бесплатную разминку: t.me/porcia_zizni_bot…</div>
-              </div>
+            <div class="tap-soft" onclick="state.ytCommentsOpen=true;render();" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;">
+              <div style="font-size:11.5px;font-weight:700;color:#475569;">Дубль в закреплённом комментарии (кликается тоже)</div>
             </div>
           </div>
         ` : `
           <div class="drawer light" style="flex:1;overflow-y:auto;">
             <div class="drawer-handle"></div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <b style="font-size:14px;">Комментарии (412)</b>
-              <span class="tap-soft" onclick="state.ytCommentsOpen=false;render();" style="font-size:12px;color:#64748b;"></span>
+              <b style="font-size:14px;">Описание под видео</b>
+              <span class="tap-soft" onclick="state.ytCommentsOpen=false;render();" style="font-size:12px;color:#64748b;">Свернуть</span>
             </div>
             <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:11px;margin-bottom:10px;">
               <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;">
                 <img src="${IMG_AVATAR}" class="ava-img" style="width:24px;height:24px;" />
                 <span style="font-size:11px;font-weight:800;background:#e2e8f0;padding:2px 7px;border-radius:99px;">@Usmanov_Rustam</span>
-                <span style="font-size:10.5px;color:#64748b;"> Закреплено</span>
+                <span style="font-size:10.5px;color:#64748b;">Первые 2 строки</span>
               </div>
               <div style="font-size:12.5px;line-height:1.45;margin-bottom:8px;">
-                1⃣ <b>Забрать бесплатный комплекс</b> (выберете Спину, Шею, Суставы или Зарядку):
+                1) <b>Забрать бесплатный комплекс</b> (выберете Спину, Шею, Суставы или Зарядку):
               </div>
               <div class="tap-target" onclick="openTgBot('choose')" style="background:#eff6ff;border:1px solid #93c5fd;color:#1d4ed8;padding:9px 10px;border-radius:9px;font-size:12.5px;font-weight:800;margin-bottom:10px;">
-                 t.me/porcia_zizni_bot?start=yt
+                t.me/porcia_zizni_bot?start=yt
               </div>
-              <div style="font-size:12px;color:#475569;margin-bottom:5px;">2⃣ Кто уже готов, подробнее о клубе (1 500 ₽ / 15 €):</div>
+              <div style="font-size:12px;color:#475569;margin-bottom:5px;">2) Кто уже готов, подробнее о клубе (1 500 ₽ / 15 €):</div>
               <div class="tap-soft" onclick="go('onepager')" style="background:#fff;border:1px solid #cbd5e1;color:#0f172a;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:700;">
-                 porcia-life.com (РФ 1 500 ₽ · Мир 15 €)
+                porcia-life.com (РФ 1 500 ₽ · Мир 15 €)
               </div>
             </div>
-            <div class="cmt-row">
-              <div class="cmt-ava-txt" style="background:#64748b;">ГВ</div>
-              <div><b>Галина В., 64 года</b> Спасибо, Рустам! Всё открылось, выбрала спину </div>
+            <div style="background:#f1f5f9;border-radius:10px;padding:9px 11px;font-size:11.5px;color:#475569;line-height:1.4;">
+              <b>Дубль в закреплённом комментарии:</b> те же 2 ссылки продублированы в закрепе, в длинных видео кликаются оба блока, в отличие от Shorts.
             </div>
           </div>
         `}
@@ -1073,13 +1075,13 @@ const SCREENS = {
   // 6. YOUTUBE COMMUNITY
   yt_community: {
     crumb: "YT Сообщество",
-    stage: "Зона 1 · YouTube Вкладка «Сообщество»",
-    title: "Опрос в ленте + прямая кликабельная ссылка (1 клик)",
+    stage: "Зона 1 · YouTube Вкладка «Сообщество» (опция · 1 тест)",
+    title: "Разовый тест-опрос с прямой ссылкой за 2 мин на неделе запуска",
     status: "light",
     home: "light",
     see: "Подписчик листает главную YouTube, тыкает в опрос «Что беспокоит чаще?» и прямо над опросом видит кликабельную ссылку на бота или сайт.",
-    why: "На канале 348k посты «Сообщества» имеют прямые кликабельные ссылки (без перехода в горизонтальное видео) и пушатся в ленту десяткам тысяч подписчиков.",
-    risk: "Использовать только чистые URL (без bit.ly).",
+    why: "Вести «Сообщество» постоянно не нужно: делаем 1 разовый тест-опрос с прямой ссылкой за 2 мин на неделе запуска, чтобы собрать быстрый отклик с канала 348k без перехода в длинное видео.",
+    risk: "Использовать только чистые URL (без bit.ly). Если тест даст переходы, повторяем под новые наборы.",
     defaultNext: () => openTgBot("choose"),
     actions: () => [
       { label: "Кликнуть ссылку на ТГ-бот → Экран «Запустить»", fn: () => openTgBot("choose") },
@@ -1128,12 +1130,12 @@ const SCREENS = {
   // 7. FACEBOOK (REELS / STORIES / MESSENGER REQUESTS)
   fb_reels: {
     crumb: "FB Reels",
-    stage: "Зона 1 · Facebook (322k · 89% вне РФ)",
-    title: "Чистый FB Reels без ссылок + FB Stories + страховка шапкой",
+    stage: "Зона 1 · Facebook (322,8k · 92,9% вне РФ)",
+    title: "Чистый FB Reels без ссылок (Meta API) + Stories + шапка",
     status: "overlay",
     home: "dark",
-    see: "Зритель 55+ из Украины, Европы или Грузии смотрит FB Reels с реальным кадром Рустама. В описании и 1-м комменте ссылок нет, есть слово Спина и страховка голосом про шапку.",
-    why: "По правилам Meta 2026 ссылки в постах и в 1-м комментарии FB одинаково режут охваты. Поэтому добавили FB Stories (стикер-ссылка не режет охват) и кнопку в шапке.",
+    see: "Зритель 55+ из Украины, Европы или Грузии смотрит FB Reels с реальным кадром Рустама. В теле поста и 1-м комменте ссылок нет, есть кодовое слово «Спина» и страховка голосом про шапку.",
+    why: "Кодовые слова подключаем через отдельный сервис Meta API (ManyChat/Salebot, в Leadteh нет FB). Прямые ссылки в тело постов не ставим (Meta режет охваты), поэтому дополняем FB Stories со стикером и кнопкой в шапке.",
     risk: "Сообщение от страницы в FB Messenger часто уходит в «Запросы на переписку», на следующем экране увидишь, как мы это обошли. Подписка: API-гейта нет → мягкий призыв подписаться в роликах/шапке.",
     defaultNext: () => {
       state.originCurrency = "eu";
@@ -1169,7 +1171,7 @@ const SCREENS = {
             <div style="display:inline-block;background:rgba(0,0,0,0.68);padding:5px 9px;border-radius:8px;font-size:11px;font-weight:700;margin-bottom:6px;">
               Если не пришло в личку, ссылка в шапке страницы ↑
             </div>
-            <div style="font-size:12px;opacity:.92;"><b>Рустам Усманов · 322k</b>, БЕЗ ссылок в описании и 1-м комм.</div>
+            <div style="font-size:12px;opacity:.92;"><b>Рустам Усманов · 322,8k</b>, без прямых ссылок в посте (Meta API)</div>
           </div>
         </div>
         <div class="drawer">
@@ -1231,7 +1233,7 @@ const SCREENS = {
     status: "light",
     home: "light",
     see: "Показано, как реально выглядит папка «Запросы на переписку» в Messenger: внизу системная заглушка «Удалить / Принять», а прямо в тексте, живая кликабельная ссылка.",
-    why: "Если спрятать ссылку в quick-reply кнопки, 55+ их просто не увидят до нажатия «Принять». Обычная ссылка на наш не-.ru домен работает сразу.",
+    why: "Кодовые слова в FB подключаем через отдельный сервис Meta API (ManyChat/Salebot, в Leadteh нет FB). Если спрятать ссылку в quick-reply кнопки, 55+ их не увидят до нажатия «Принять», обычная ссылка на наш не-.ru домен работает сразу.",
     risk: "Ведёт на выбор: бесплатный комплекс в ТГ-боте или Одностраничник (15 € → @Tribute).",
     defaultNext: () => go("onepager"),
     actions: () => [
@@ -1329,8 +1331,8 @@ const SCREENS = {
     status: "ok",
     home: "light",
     see: "Профиль группы с фото Рустама и крупной оранжевой кнопкой «Перейти на сайт» прямо под шапкой.",
-    why: "Официальная кнопка группы в ОК не штрафуется алгоритмом и ведёт на Одностраничник, где зритель 50+ из РФ оплачивает 1 500 ₽ и попадает в единый закрытый Telegram-клуб.",
-    risk: "Важно держать рядом простую кнопку поддержки, чтобы зритель 50+ спокойно зашёл в Telegram-клуб за 10 секунд.",
+    why: "Официальная кнопка группы в ОК не штрафуется алгоритмом и ведёт на Одностраничник, где зритель 50+ из РФ оплачивает 1 500 ₽: чат в закрытом Telegram-клубе, эфиры и записи открываются в 1 клик без VPN (kinescope.io).",
+    risk: "Честно про гео и возраст: у аудитории ОК 50+ РФ бывают сложности с Telegram, но отдельный клуб ради <2% трафика на старте не делаем, даём понятную памятку на сайте. Прямые ссылки в постах и ботов в комментах ОК не ставим, чтобы не резать 550k охваты.",
     defaultNext: () => { state.originCurrency = "rf"; go("onepager"); },
     actions: () => [{ label: "Нажать кнопку «Перейти на сайт» → Одностраничник", fn: () => { state.originCurrency = "rf"; go("onepager"); } }],
     render: () => `
@@ -1354,7 +1356,7 @@ const SCREENS = {
         <div style="margin:10px;background:#fff;border-radius:12px;padding:12px;border:1px solid #e5e7eb;">
           <div style="font-size:11px;font-weight:800;color:#ea580c;margin-bottom:4px;"> Закреплённая Тема</div>
           <div style="font-size:12.5px;line-height:1.45;">
-            Все бесплатные разминки и живой клуб тренировок (1 500 ₽/мес, эфиры и записи в закрытом Telegram-клубе), по оранжевой кнопке выше или по ссылке:<br>
+            Все бесплатные разминки и живой клуб тренировок (1 500 ₽/мес, чат в закрытом Telegram-клубе, эфиры и записи открываются в 1 клик без VPN), по оранжевой кнопке выше или по ссылке:<br>
             <span class="tap-soft" onclick="state.originCurrency='rf';go('onepager')" style="color:#2563eb;font-weight:700;">porcia-life.com</span>
           </div>
         </div>
@@ -1450,7 +1452,7 @@ const SCREENS = {
             </div>
             <div style="padding:11px 12px;font-size:13px;line-height:1.45;">
               <b>Открываем запись в живой клуб тренировок!</b><br><br>
-              2 эфира в неделю по 30-40 мин, камеры включать не нужно, все записи остаются. Эфиры и общение проходят в одном закрытом Telegram-клубе.<br><br>
+              2 эфира в неделю по 30-40 мин, камеры включать не нужно. Чат и общение в закрытом Telegram-клубе, а живые эфиры и автозаписи открываются в 1 клик через kinescope.io (без VPN).<br><br>
               Подробности и запись здесь 
               <div class="tap-target" onclick="state.originCurrency='rf';go('onepager')" style="margin-top:8px;background:#eef2ff;border-left:3px solid #4f46e5;border-radius:8px;padding:9px 10px;">
                 <div style="font-size:12.5px;font-weight:800;color:#4f46e5;text-decoration:underline;">https://porcia-life.com</div>
@@ -1509,9 +1511,9 @@ const SCREENS = {
           </div>
           <div class="tg-bubble tg-in">
             <b>Открываем 1-й поток клуба «Порция жизни»!</b><br><br>
-            • 2 живых эфира в неделю по 30-40 мин<br>
+            • 2 живых эфира/нед (Kinescope · 1 клик без VPN)<br>
             • Камеры включать <b>не нужно</b><br>
-            • Все записи остаются в группе<br>
+            • Чат в закрытом Telegram-клубе, автозаписи под #записи<br>
             • Цена <b>1 500 ₽ / 15 € навсегда</b>
             <div class="tg-meta"> 14,8k · 09:40</div>
           </div>
@@ -1596,8 +1598,8 @@ const SCREENS = {
           </div>
           <div class="lp-facts">
             <div class="lp-fact"> Камеры НЕ нужны, вас никто не видит</div>
-            <div class="lp-fact"> 2 живых эфира/нед по 30-40 мин</div>
-            <div class="lp-fact"> Все записи остаются в группе</div>
+            <div class="lp-fact"> 2 живых эфира/нед (1 клик без VPN)</div>
+            <div class="lp-fact"> Чат в TG-клубе, эфиры и записи, kinescope.io</div>
             <div class="lp-fact"> 1 500 ₽ / 15 € навсегда для 1-го потока</div>
           </div>
           <button class="lp-cta ${state.originCurrency === "rf" ? "tap-target" : "tap-soft"}" style="background:#16a34a;font-size:14.5px;padding:13px;" onclick="state.originCurrency='rf';state.paidFromWeb=true;go('lead_form')">
@@ -1607,7 +1609,7 @@ const SCREENS = {
              Европа / Украина / США · 15 € (@Tribute)
           </button>
           <div style="font-size:11px;color:#475569;text-align:center;line-height:1.4;margin-top:4px;">
-            Сразу после оплаты вы получите доступ в закрытый <b>Telegram-клуб</b> (за 10 сек + дубль на почту).
+            Сразу после оплаты вы получите доступ в закрытый <b>Telegram-клуб</b> (за 10 сек + дубль на почту). Эфиры и автозаписи открываются в 1 клик через kinescope.io без VPN.
           </div>
         </div>
       </div>
@@ -1690,7 +1692,7 @@ const SCREENS = {
           <div style="width:60px;height:60px;border-radius:50%;background:#dcfce7;color:#16a34a;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;"></div>
           <div style="font-size:20px;font-weight:800;margin-bottom:6px;">Оплата прошла! </div>
           <div style="font-size:13px;color:#475569;line-height:1.45;margin-bottom:20px;">
-            Заказ #9481 оплачен · цена <b>1 500 ₽/мес</b> закреплена навсегда.<br>Живые эфиры, записи и ответы Рустама ждут вас в закрытом Telegram-клубе:
+            Заказ #9481 оплачен · цена <b>1 500 ₽/мес</b> закреплена навсегда.<br>Чат и общение в закрытом Telegram-клубе, а живые эфиры и автозаписи открываются в 1 клик через kinescope.io (без VPN в РФ, Украине и ЕС, без приложений и логинов):
           </div>
           <button class="lp-cta tap-target" style="background:#26A5E4;font-size:14.5px;padding:14px;" onclick="state.tgEntryMode='pay';state.tgStage='access';go('tg_chat');scrollChatBottom();">
              Забрать доступ в Telegram-клуб
@@ -1768,7 +1770,7 @@ const SCREENS = {
     status: "tg",
     home: "tg-input",
     see: "После нажатия «Запустить» сообщения приходят одним живым потоком! В Telegram к видео-кружку нельзя пришить длинный текст в один пузырь, поэтому кружок 25 сек идёт 1-м сообщением, а через 1 секунду следом падает текст с видео (или 4 кнопками). Листай чат вверх/вниз, вся переписка остаётся!",
-    why: "Никакого «стирания экрана»: человек видит живой диалог с Рустамом. Сначала получает обещанную пользу, через 1-2 минуты (или по клику под видео) прямо ниже прилетает Оффер, а после оплаты в этот же чат падает invite-ссылка и кнопка «Моя подписка».",
+    why: "По тематическим кодовым словам (Спина, Шея, Суставы, Зарядка) нужный урок выдаётся сразу без экрана выбора 4 кнопок; меню из 4 кнопок только для общих входов (YouTube, шапка, старый бот, слова вроде «хочу»). Лид-магниты на старте остаются сжатыми видео (20-30 МБ) прямо в ТГ-боте. Через 1-2 мин ниже падает оффер, после оплаты, invite-ссылка и «Моя подписка».",
     risk: "Если человек пришёл с Одностраничника (?start=pay), мы НЕ грузим его кружком и ЛМ, сразу отдаём персональную кнопку оплаты с привязанным tg_id!",
     defaultNext: () => {
       if (state.tgStage === "opener_choose") { state.pain = "spina"; state.tgStage = "lm"; render(); scrollChatBottom(); }
@@ -1931,7 +1933,7 @@ const SCREENS = {
           msgs.push(`
             <div class="tg-bubble tg-in">
               <span style="font-size:10px;font-weight:800;color:#2563eb;">Дожим 1 (+3 Часа)</span><br>
-              Камеры участников выключены, вас никто не видит, а если пропустили эфир, запись сразу в группе.
+              Камеры участников выключены, вас никто не видит, а если пропустили эфир, автозапись Kinescope сразу доступна ссылкой под #записи (грузится мгновенно, без VPN).
               <div class="tg-meta">12:43</div>
             </div>
             <div class="tg-bubble tg-in">
@@ -2036,7 +2038,7 @@ const SCREENS = {
     home: "dark",
     see: "Реальный ролик Рустама в VK Клипах без прямой ссылки t.me в описании. В закрепе и шапке группы стоит призыв открыть Статью или Меню «Порция жизни».",
     why: "ВКонтакте режет охват за прямые внешние ссылки t.me в постах и клипах. Поэтому ведём зрителя внутри ВК в нативную Статью, а оттуда в единый ТГ-бот или на Одностраничник.",
-    risk: "Отдельного бота в ВК и второго клуба не держим: вся оплата, эфиры и записи живут в одном закрытом Telegram-клубе.",
+    risk: "Отдельного бота в ВК и второго клуба не держим: чат и общение в закрытом Telegram-клубе, а живые эфиры и автозаписи открываются в 1 клик через kinescope.io (без VPN в РФ, Украине и ЕС).",
     defaultNext: () => go("vk_article"),
     actions: () => [
       { label: "Открыть Статью / Меню группы ВК →", fn: () => go("vk_article") }
@@ -2077,7 +2079,7 @@ const SCREENS = {
     home: "light",
     see: "Из шапки, меню или закрепа группы открывается нативная Статья ВК с видео Рустама, 4 фактами и ценой 1 500 ₽ навсегда. Внутри 2 кнопки: в Telegram-бот за разминкой и на Одностраничник клуба.",
     why: "Статья внутри ВК не теряет охваты ленты, а переход в Telegram-бот идёт через нейтральный 302-редирект (porcia-life.com/go/tg-vk).",
-    risk: "Все эфиры, записи и оплата живут в едином закрытом Telegram-клубе, поэтому обе кнопки выводят туда напрямую или через сайт.",
+    risk: "Чат и общение в закрытом Telegram-клубе, а живые эфиры и автозаписи открываются в 1 клик через kinescope.io (без VPN в РФ, Украине и ЕС, без приложений и логинов).",
     defaultNext: () => openTgBot("choose"),
     actions: () => [
       { label: "Забрать разминку в Telegram →", fn: () => openTgBot("choose") },
@@ -2113,12 +2115,12 @@ const SCREENS = {
   // 15. CHECKOUT RF
   checkout_rf: {
     crumb: "Касса РФ · 1 500 ₽",
-    stage: "Зона 3 · Касса РФ (ЮKassa / Продамус)",
+    stage: "Зона 3 · Касса РФ (Prodamus · резерв Robokassa)",
     title: "Подписка 1 500 ₽/мес + проверка брошенной оплаты",
     status: "light",
     home: "light",
     see: "Простая форма оплаты картой РФ / СБП с привязанным tg_id. После успешной оплаты в браузере открывается Thank You Page с входом в закрытый Telegram-клуб, а в бот за 10 сек прилетает invite-ссылка.",
-    why: "Если Продамус Рустама базовый без рекуррентов, ставим ЮKassa (0 ₽ вход, ~3,5% + ~1,2% авточек, рекурренты для самозанятых по согласованию). Робокасса исключена.",
+    why: "Prodamus (самозанятый НПД, 3,8% карты/СБП + 4% НПД с авточеком в «Мой налог» = ~1 383 ₽ чистыми с 1 500 ₽; проверить рекурренты в оплаченном кабинете Рустама). Запасной вариант: Robokassa («Робочеки СМЗ», 0 ₽ вход, 3,9%/3,5%, от 100k, 3,4%/3,0%). ЮKassa исключена для подписок (с 29.12.2025 отключила авточеки НПД).",
     risk: "Нажми красную кнопку «Сорвалась СМС», чтобы увидеть сообщение спасения в чате бота через 30 минут!",
     defaultNext: () => {
       if (state.paidFromWeb) { state.paidFromWeb = false; go("thank_you_web"); }
@@ -2135,7 +2137,7 @@ const SCREENS = {
       <div style="display:flex;flex-direction:column;height:100%;background:#f8fafc;">
         <div class="safari-bar">
           <span>← Бот</span>
-          <div class="safari-pill">${SVG.lock} ЮKassa / Продамус</div>
+          <div class="safari-pill">${SVG.lock} Prodamus / СБП</div>
           <span></span>
         </div>
         <div style="padding:16px;flex:1;">
@@ -2166,8 +2168,8 @@ const SCREENS = {
     status: "tg-dark",
     home: "dark",
     see: "Нативный экран @Tribute внутри Telegram, 0 российских шлюзов, оплата Visa/Mastercard или Apple Pay за 10 секунд.",
-    why: "0 ₽ вход (10% комиссия), спокойно принимает украинские карты (37% аудитории Facebook!), сам списывает продление и сам выдаёт/забирает доступ в закрытый ТГ-клуб.",
-    risk: "Вывод на Revolut / Кипр / USDT (порог 100 €), согласуем с Рустамом.",
+    why: "0 ₽ вход, 10% комиссия (13,50 € на баланс), физлицо по KYC. Спокойно принимает украинские карты (37% аудитории Facebook), ЕС и США, сам списывает продление и сам выдаёт/забирает доступ в закрытый ТГ-клуб.",
+    risk: "Вывод от 100 € на кипрскую карту (учесть комплаенс банка) или USDT. До старта прогнать тест 1-5 € с укр. карты. На масштабе >150-200 зарубежных: переезд на Stripe Кипр (~3,2-4,9%) или Lava.top (8%).",
     defaultNext: () => { state.tgStage = "access"; go("tg_chat"); scrollChatBottom(); },
     actions: () => [{ label: "Оплатить 15 €/мес → Автодоступ в клуб", fn: () => { state.tgStage = "access"; go("tg_chat"); scrollChatBottom(); } }],
     render: () => `
@@ -2204,8 +2206,8 @@ const SCREENS = {
     title: "Приветствие, эфиры, чек-ин и тема следующего месяца",
     status: "tg",
     home: "tg-input",
-    see: "Спокойный закрытый клуб: в закрепе видео-приветствие Рустама, ниже расписание по МСК с хэштегами #записи, авто-напоминание за 1 час до эфира, чек-ин на 7-й день, анонс темы следующего месяца (День 25) и кнопка перехода к сценарию удержания.",
-    why: "Напоминание за 1 час и 10 мин поднимает доходимость на эфир, чек-ин на 7-й день ловит технические сложности, а тема нового месяца даёт понятную причину продлить подписку.",
+    see: "В ТГ-клубе чат и напоминания за 1 час и 10 мин с кнопкой «Открыть эфир (Kinescope · 1 клик без VPN)» + резервной кнопкой YouTube «по ссылке» для Европы/Украины. После эфира автозапись Kinescope сразу выкладывается ссылкой под #записи (грузится мгновенно, в отличие от видео в ТГ в РФ).",
+    why: "Kinescope открывается в 1 клик без VPN, приложений и логинов в РФ, Украине и ЕС, а автозапись не тормозит в Telegram. Чек-ин на 7-й день ловит техсложности, тема нового месяца даёт причину продлить подписку.",
     risk: "Через 1-2 месяца клуба предлагаем пакет 3 мес. со скидкой (3 900 ₽) и мини-курсы (спина, суставы, шея).",
     defaultNext: () => go("club_retention"),
     actions: () => [
@@ -2231,8 +2233,12 @@ const SCREENS = {
             • Навигация: <span style="color:#007aff;">#записи #спина #вопрос</span>
           </div>
           <div class="tg-bubble tg-in" style="background:#eff6ff;border:1px solid #bfdbfe;">
-            <b>Напоминание за 1 час до эфира</b><br>
-            Через час начинаем занятие на спину и плечи. За 10 мин пришлём кнопку входа в 1 клик.
+            <b>Напоминание за 1 час и 10 мин до эфира</b><br>
+            Начинаем занятие на спину и плечи. После эфира автозапись Kinescope сразу появится ссылкой под <b>#записи</b> (грузится мгновенно, в отличие от видео в ТГ в РФ).
+          </div>
+          <div class="tg-kb">
+            <button class="tg-ikb-btn solid tap-soft" onclick="return false;">Открыть эфир (Kinescope · 1 клик без VPN)</button>
+            <button class="tg-ikb-btn tap-soft" onclick="return false;">Резерв: YouTube «по ссылке» (ЕС / Украина)</button>
           </div>
           <div class="tg-bubble tg-in">
             <b>Чек-ин 7-го дня от бота</b><br>
