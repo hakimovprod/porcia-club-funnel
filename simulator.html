@@ -1053,7 +1053,7 @@ const SCREENS = {
                 <span style="font-size:10.5px;color:#64748b;">Первые 2 строки</span>
               </div>
               <div style="font-size:12.5px;line-height:1.45;margin-bottom:8px;">
-                1) <b>Забрать бесплатный комплекс</b> (выберете Спину, Шею, Суставы или Зарядку):
+                1) <b>Забрать бесплатный комплекс</b> (выберите Спину, Шею, Суставы или Зарядку):
               </div>
               <div class="tap-target" onclick="openTgBot('choose')" style="background:#eff6ff;border:1px solid #93c5fd;color:#1d4ed8;padding:9px 10px;border-radius:9px;font-size:12.5px;font-weight:800;margin-bottom:10px;">
                 t.me/porcia_zizni_bot?start=yt
@@ -1199,7 +1199,7 @@ const SCREENS = {
     home: "dark",
     see: "Сторис с реальным кадром Рустама и крупным стикером-ссылкой «Подробнее о клубе · 15 €».",
     why: "Единственный формат Facebook 2026, где внешняя ссылка не режет охваты и не попадает в «Запросы» Messenger.",
-    risk: "Обязательно нейтральный не-.ru домен porcia-life.com (для Украины 37% FB, Европы, США).",
+    risk: "Обязательно нейтральный не-.ru домен porcia-life.com (для Украины: 25% подп. / 37% просм. FB + 8% IG, Европы и США).",
     defaultNext: () => go("onepager"),
     actions: () => [{ label: "Кликнуть стикер → Одностраничник (15 €)", fn: () => { state.originCurrency = "eu"; go("onepager"); } }],
     render: () => `
@@ -1574,7 +1574,7 @@ const SCREENS = {
     home: "light",
     see: "Крупный мобильный экран для 45-65+. Всего 2 главные кнопки оплаты: РФ (1 500 ₽, сразу форма карты/СБП!) и Мир (15 €, сразу @Tribute). Сразу после оплаты на Thank You Page появляется крупная кнопка входа в закрытый Telegram-клуб!",
     why: "Огромное упрощение конверсии: раньше мы гнали готового покупателя с сайта сначала в ТГ нажимать «Запустить», потом обратно в браузер на кассу (+4 лишних шага = −30-40% оплат). Теперь деньги принимаем сразу в 1 клик, а на Thank You Page (и на почте) человек забирает доступ в Telegram!",
-    risk: "Домен строго НЕ .ru (porcia-life.com), чтобы без сбоев открывалось из Украины (37% FB), Европы и США.",
+    risk: "Домен строго НЕ .ru (porcia-life.com), чтобы без сбоев открывалось из Украины (25% подп. / 37% просм. FB + 8% IG), Европы и США.",
     defaultNext: () => state.originCurrency === "eu" ? go("checkout_eu") : (state.paidFromWeb = true, go("lead_form")),
     actions: () => [
       { label: "1) Оплатить РФ · 1 500 ₽ → Форма (Имя + Тел + E-mail)", fn: () => { state.originCurrency = "rf"; state.paidFromWeb = true; go("lead_form"); } },
@@ -2168,7 +2168,7 @@ const SCREENS = {
     status: "tg-dark",
     home: "dark",
     see: "Нативный экран @Tribute внутри Telegram, 0 российских шлюзов, оплата Visa/Mastercard или Apple Pay за 10 секунд.",
-    why: "0 ₽ вход, 10% комиссия (13,50 € на баланс), физлицо по KYC. Спокойно принимает украинские карты (37% аудитории Facebook), ЕС и США, сам списывает продление и сам выдаёт/забирает доступ в закрытый ТГ-клуб.",
+    why: "0 ₽ вход, 10% комиссия (13,50 € на баланс), физлицо по KYC. Спокойно принимает украинские карты (25% подп. / 37% просм. FB + 8% IG), ЕС и США, сам списывает продление и сам выдаёт/забирает доступ в закрытый ТГ-клуб.",
     risk: "Вывод от 100 € на кипрскую карту (учесть комплаенс банка) или USDT. До старта прогнать тест 1-5 € с укр. карты. На масштабе >150-200 зарубежных: переезд на Stripe Кипр (~3,2-4,9%) или Lava.top (8%).",
     defaultNext: () => { state.tgStage = "access"; go("tg_chat"); scrollChatBottom(); },
     actions: () => [{ label: "Оплатить 15 €/мес → Автодоступ в клуб", fn: () => { state.tgStage = "access"; go("tg_chat"); scrollChatBottom(); } }],
