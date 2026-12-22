@@ -526,7 +526,7 @@ const SVG = {
 };
 
 const ROUTES = [
-  { id: "ig-reels", name: "Instagram Reels", sub: "Коммент → Директ → Обёртка → Запустить → Чат", badge: "524k + 45k · Главный кран", badgeClass: "b-hot", color: "#E4405F", ico: "IG", start: "ig_reels" },
+  { id: "ig-reels", name: "Instagram Reels", sub: "Коммент → Директ (2 кнопки) → ТГ / ВК → Чат", badge: "524k + 45k · Главный кран", badgeClass: "b-hot", color: "#E4405F", ico: "IG", start: "ig_reels" },
   { id: "ig-stories", name: "IG Stories + Шапка", sub: "Стикер / Слово / Шапка → Сайт → Сразу оплата", badge: "Быстрый вход 3 клика", badgeClass: "b-rf", color: "#C13584", ico: "ST", start: "ig_stories" },
   { id: "yt-shorts", name: "YouTube Shorts → Горизонт", sub: "Связанное видео → Комменты → Запустить → 4 боли", badge: "348k · до 1,26 млн", badgeClass: "b-hot", color: "#FF0000", ico: "YT", start: "yt_shorts" },
   { id: "yt-community", name: "YouTube «Сообщество»", sub: "Опрос → Прямая ссылка (1 клик)", badge: "Апгрейд 2026", badgeClass: "b-fix", color: "#CC0000", ico: "ОП", start: "yt_community" },
@@ -697,7 +697,7 @@ const SCREENS = {
     stage: "Зона 1 · Автоответ в Директ + авто-проверка подписки",
     title: () => !state.igSubscribed
       ? "Шаг 1: Авто-проверка подписки на @usmanovv.rr (выход из «Запросов»)"
-      : "Шаг 2: Подписка подтверждена (24ч окно открыто!) → URL-кнопка",
+      : "Шаг 2: Подписка подтверждена (24ч окно открыто!) → 2 URL-кнопки",
     status: "light",
     home: "light",
     see: "Если зритель из Reels ещё НЕ подписан на @usmanovv.rr, бот сначала просит подписаться и нажать «Я подписался», это выводит чат из «Запросов», растит блог 524k и открывает 24-часовое окно дожима в Директе. Подписанным кнопка приходит сразу.",
@@ -705,15 +705,17 @@ const SCREENS = {
     risk: "Если слать ссылку не-подписчику сразу в «Запросы» без этого шага, Instagram блокирует клик и человек 50+ закрывает чат.",
     defaultNext: () => {
       if (!state.igSubscribed) { state.igSubscribed = true; render(); }
-      else go("ig_bridge");
+      else openTgBot("tag");
     },
     actions: () => !state.igSubscribed
       ? [
-          { label: "Подписаться и проверить → (переключить на состояние 2)", fn: () => { state.igSubscribed = true; render(); } },
-          { label: "Уже подписан? Сразу к обёртке →", alt: true, fn: () => { state.igSubscribed = true; go("ig_bridge"); } }
+          { label: "Подписаться и проверить → (показать 2 кнопки)", fn: () => { state.igSubscribed = true; render(); } },
+          { label: "Уже подписан? Сразу показать 2 кнопки →", alt: true, fn: () => { state.igSubscribed = true; render(); } }
         ]
       : [
-          { label: "Нажать кнопку «Открыть урок · Спина» →", fn: () => go("ig_bridge") },
+          { label: "1) Смотреть в Telegram → Экран «Запустить»", fn: () => openTgBot("tag") },
+          { label: "2) Открыть в ВК → Экран «Начать»", alt: true, fn: () => go("vk_start") },
+          { label: "Страховка: отвлёкся / не нажал → Дожим в Директе (+30 мин)", alt: true, fn: () => go("ig_rescue_dm") },
           { label: "Сбросить в «не подписан» (посмотреть шаг 1)", alt: true, fn: () => { state.igSubscribed = false; render(); } }
         ],
     render: () => {
@@ -752,17 +754,16 @@ const SCREENS = {
                 <img src="${IMG_AVATAR}" class="ava-img" style="width:26px;height:26px;" />
                 <div style="max-width:84%;background:#efefef;border-radius:18px;overflow:hidden;border:1px solid #e2e8f0;">
                   <div style="padding:11px 13px;font-size:13px;line-height:1.42;color:#0f172a;">
-                    Спасибо!  Держите бесплатный комплекс <b>«${p.code}»</b> (7 мин), можно делать дома без оборудования.
+                    Спасибо! Держите бесплатный комплекс <b>«${p.code}»</b> (7 мин). Выберите, где удобнее смотреть, там же проходят живые эфиры клуба (ВК работает без VPN):
                   </div>
-                  <div class="tap-target" onclick="go('ig_bridge')" style="background:#fff;border-top:1px solid #e2e8f0;padding:11px;text-align:center;font-size:13.5px;font-weight:700;color:#0095f6;">
-                    Открыть урок · ${p.code}
-                  </div>
+                  <div class="tap-target" onclick="openTgBot('tag')" style="background:#fff;border-top:1px solid #e2e8f0;padding:11px;text-align:center;font-size:13.5px;font-weight:700;color:#26A5E4;">Смотреть в Telegram</div>
+                  <div class="tap-soft" onclick="go('vk_start')" style="background:#fff;border-top:1px solid #e2e8f0;padding:11px;text-align:center;font-size:13.5px;font-weight:700;color:#0077FF;">Открыть в ВК</div>
                 </div>
               </div>
               <div style="margin-left:34px;font-size:11px;color:#64748b;">
-                 Встроенная URL-кнопка → porcia-life.com/${p.slug}<br>
-                 24ч окно дожима активно (страховка Страховка переходов)
+                 2 встроенные URL-кнопки (до 20 символов) через невидимый 302-редирект (porcia-life.com/go/...) · сайт не открывается<br>24ч окно дожима активно (Страховка переходов)
               </div>
+              <div class="tap-soft" onclick="go('ig_rescue_dm')" style="margin-left:34px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:700;line-height:1.35;">Страховка переходов: отвлёкся / не нажал → показать дожим в Директе (+30 мин)</div>
             ` : `
               <div style="margin-left:34px;font-size:11px;color:#64748b;">
                 Нажмите «Подписаться и проверить →», чтобы увидеть выход из «Запросов» и рабочую кнопку!
@@ -778,102 +779,7 @@ const SCREENS = {
     }
   },
 
-  // 3. WRAPPER DOMAIN (IG -> ONLY TG or VK, where the club actually lives!)
-  ig_bridge: {
-    crumb: "Домен-обёртка",
-    stage: "Зона 1 · 1-экранная прокладка (ТГ или ВК)",
-    title: "Только 2 входа: Telegram или ВКонтакте без VPN",
-    status: "light",
-    home: "light",
-    see: "Сверхбыстрая страница на 1 экран: главная кнопка «Смотреть урок в Telegram» и вторая заметная кнопка «Открыть в ВК без VPN». Лишнего «смотреть без ТГ и ВК» нет, сам клуб живёт только в Telegram и ВК.",
-    why: "Чёткая квалификация: ведём ровно туда, где человек потом будет смотреть живые эфиры клуба. А если человек отвлёкся или закрыл страницу, через 30 мин бот догоняет его в Директе IG (внутри 24ч окна) и снова даёт обе кнопки.",
-    risk: "Никакого паралича выбора из 3-4 кнопок, только ТГ или ВК с передачей тега ?start=spina.",
-    defaultNext: () => openTgBot("tag"),
-    actions: () => [
-      { label: "Вариант 1: Смотреть в Telegram → Экран «Запустить»", fn: () => openTgBot("tag") },
-      { label: "Вариант 2: Открыть в ВК без VPN → Экран «Начать»", alt: true, fn: () => go("vk_start") },
-      { label: " Страховка переходов: Отвлёкся / закрыл → Дожим в Директе IG (+30 мин)", alt: true, fn: () => go("ig_rescue_dm") }
-    ],
-    render: () => {
-      const p = PAINS[state.pain];
-      return `
-        <div style="display:flex;flex-direction:column;height:100%;background:#f8fafc;">
-          <div class="safari-bar">
-            <span style="font-weight:700;"></span>
-            <div class="safari-pill">${SVG.lock} porcia-life.com/${p.slug}</div>
-            <span>⋯</span>
-          </div>
-          <div style="flex:1;padding:20px 16px;display:flex;flex-direction:column;justify-content:center;text-align:center;">
-            <img src="${IMG_AVATAR}" class="ava-img" style="width:72px;height:72px;margin:0 auto 12px;border:3px solid #fff;box-shadow:0 8px 20px rgba(15,23,42,0.14);" />
-            <div style="font-size:11px;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Бесплатный видео-комплекс</div>
-            <div style="font-size:19.5px;font-weight:800;line-height:1.25;margin-bottom:6px;">${p.title}</div>
-            <div style="font-size:13px;color:#475569;line-height:1.4;margin-bottom:18px;">${p.desc}. Выберите, где вам удобнее смотреть разминку и эфиры клуба:</div>
-            <button class="lp-cta tap-target" style="background:#26A5E4;font-size:14.5px;padding:14px;margin-bottom:10px;" onclick="openTgBot('tag')">
-              ▶ Смотреть урок в Telegram
-            </button>
-            <button class="lp-cta tap-soft" style="background:#0077FF;font-size:13.5px;padding:12px;margin-bottom:14px;" onclick="go('vk_start')">
-              Открыть в ВКонтакте (без VPN)
-            </button>
-            <div class="tap-soft" onclick="go('ig_rescue_dm')" style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:9px 10px;font-size:11.5px;font-weight:700;line-height:1.35;">
-               Страховка переходов: отвлёкся / не зашёл → показать дожим в Директе IG (+30 мин)
-            </div>
-            <div style="font-size:10.5px;color:#94a3b8;margin-top:8px;">тег <code>?start=${p.slug}</code> · только площадки клуба (ТГ или ВК)</div>
-          </div>
-        </div>
-      `;
-    }
-  },
-
-  // 3b. WEB LM RESCUE PLAYER (for users with neither TG nor VK)
-  web_lm_rescue: {
-    crumb: "Веб-плеер (спасение)",
-    stage: "Зона 1 · Резервный веб-плеер на обёртке (Страховка переходов)",
-    title: "Просмотр разминки прямо в браузере → Клуб 1 500 ₽",
-    status: "light",
-    home: "light",
-    see: "Если у зрителя 50+ нет ни Telegram, ни ВКонтакте (или они не открываются), он смотрит полный бесплатный комплекс прямо на странице в браузере и сразу видит кнопку вступления в клуб.",
-    why: "Уровень 2 системы Страховка переходов: 0% потерь из-за барьера мессенджеров, заявка уходит в короткую форму (Имя + Телефон + E-mail) перед кассой.",
-    risk: "Потом в Thank You Page даём доступ на выбор (ТГ / ВК + дубль на почту и помощь поддержки).",
-    defaultNext: () => { state.originCurrency = "rf"; state.paidFromWeb = true; go("lead_form"); },
-    actions: () => [
-      { label: "Вступить в клуб · 1 500 ₽ → Форма базы (Тел + E-mail)", fn: () => { state.originCurrency = "rf"; state.paidFromWeb = true; go("lead_form"); } },
-      { label: "Европа / Украина / США · 15 € → @Tribute", alt: true, fn: () => { state.originCurrency = "eu"; go("checkout_eu"); } }
-    ],
-    render: () => {
-      const p = PAINS[state.pain];
-      return `
-        <div style="display:flex;flex-direction:column;height:100%;background:#fff;">
-          <div class="safari-bar">
-            <span class="tap-soft" onclick="go('ig_bridge')" style="font-weight:700;">← Назад</span>
-            <div class="safari-pill">${SVG.lock} porcia-life.com/${p.slug}/watch</div>
-            <span>⋯</span>
-          </div>
-          <div style="flex:1;padding:14px;overflow-y:auto;">
-            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:7px 10px;font-size:11px;color:#166534;font-weight:600;margin-bottom:10px;">
-               Резервный веб-плеер (Страховка переходов): работает прямо в браузере без ТГ и ВК
-            </div>
-            <div style="font-size:17px;font-weight:800;line-height:1.25;margin-bottom:8px;">${p.title}</div>
-            <div class="lp-hero-video" style="height:178px;margin-top:0;">
-              <img src="${IMG_WIDE}" />
-              <div class="play-circle">${SVG.play}</div>
-              <div style="position:absolute;bottom:8px;left:10px;background:rgba(0,0,0,0.72);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;">07:12 · Смотреть без регистрации</div>
-            </div>
-            <div style="font-size:13px;color:#334155;line-height:1.45;margin-bottom:14px;">
-              Делайте мягко и без боли. Если понравился формат, приходите заниматься с Рустамом вживую <b>2 раза в неделю</b> (камеры участников не нужны, все записи остаются).
-            </div>
-            <button class="lp-cta tap-target" style="background:#16a34a;font-size:14.5px;padding:14px;" onclick="state.originCurrency='rf';state.paidFromWeb=true;go('lead_form')">
-              Вступить в клуб · 1 500 ₽
-            </button>
-            <button class="lp-cta tap-soft" style="background:#7c3aed;font-size:12.5px;padding:10px;" onclick="state.originCurrency='eu';go('checkout_eu')">
-               Из Европы / Украины / США · 15 € (@Tribute)
-            </button>
-          </div>
-        </div>
-      `;
-    }
-  },
-
-  // 3c. IG RESCUE DM (+30 min inside open 24h window, ONLY TG, VK, or Club page!)
+  // 3. IG RESCUE DM (+30 min inside open 24h window, ONLY TG, VK, or Club page!)
   ig_rescue_dm: {
     crumb: "Дожим в Директе (+30 мин)",
     stage: "Зона 1 · Страховка переходов · Спасение в 24ч окне",
@@ -903,7 +809,7 @@ const SCREENS = {
           </div>
           <div style="flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:10px;background:#fff;overflow-y:auto;">
             <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:7px 10px;font-size:11px;color:#991b1b;">
-               <b>Сработал Страховка переходов:</b> не гадаем причину (забыл или не открылось), спокойно даём оба входа в площадки клуба!
+               <b>Сработала Страховка переходов:</b> не гадаем причину (забыл или не открылось), спокойно даём оба входа в площадки клуба!
             </div>
             <div style="text-align:center;font-size:11px;color:#94a3b8;">Сегодня 10:11 (+30 мин)</div>
             <div style="display:flex;align-items:flex-end;gap:8px;">
@@ -914,13 +820,13 @@ const SCREENS = {
                   Выберите, где вам удобнее смотреть (там же проходят живые эфиры клуба):
                 </div>
                 <div class="tap-target" onclick="openTgBot('tag')" style="background:#fff;border-top:1px solid #e2e8f0;padding:10px;text-align:center;font-size:13px;font-weight:700;color:#26A5E4;">
-                  1) Открыть в Telegram
+                  Смотреть в Telegram
                 </div>
                 <div class="tap-soft" onclick="go('vk_start')" style="background:#fff;border-top:1px solid #e2e8f0;padding:10px;text-align:center;font-size:13px;font-weight:700;color:#0077FF;">
-                  2) Открыть в ВК без VPN
+                  Открыть в ВК
                 </div>
                 <div class="tap-soft" onclick="go('onepager')" style="background:#fff;border-top:1px solid #e2e8f0;padding:10px;text-align:center;font-size:12.5px;font-weight:600;color:#475569;">
-                  Подробнее о клубе (сайт) →
+                  О клубе · 1 500 ₽
                 </div>
               </div>
             </div>
@@ -2458,7 +2364,7 @@ const SCREENS = {
     risk: "Через 1-2 месяца клуба предлагаем пакет 3 мес. со скидкой (3 900 ₽) и мини-курсы (спина, суставы, шея).",
     defaultNext: () => go("club_retention"),
     actions: () => [
-      { label: "Срыв автосписания и отмена с паузой →", fn: () => go("club_retention") },
+      { label: "Срыв автосписания и удержание цены →", fn: () => go("club_retention") },
       { label: "Перейти к следующей площадке →", alt: true, fn: () => { const i = (ROUTES.findIndex(r => r.id === state.routeId) + 1) % ROUTES.length; selectRoute(ROUTES[i].id); } },
       { label: "Пройти этот маршрут заново ↺", alt: true, fn: () => selectRoute(state.routeId) }
     ],
@@ -2492,7 +2398,7 @@ const SCREENS = {
             В новом месяце разбираем колени и таз. Автопродление 1 500 ₽ / 15 € навсегда. Позже: пакет 3 мес. за 3 900 ₽ и мини-курсы.
           </div>
           <div class="tg-kb">
-            <button class="tg-ikb-btn solid tap-target" onclick="go('club_retention')">Срыв автосписания + Отмена с паузой →</button>
+            <button class="tg-ikb-btn solid tap-target" onclick="go('club_retention')">Срыв автосписания и удержание цены →</button>
           </div>
         </div>
         <div class="tg-bottom-bar">${SVG.clip}<div style="flex:1;background:#fff;border:1px solid #cbd5e1;border-radius:99px;padding:7px 12px;font-size:12.5px;color:#94a3b8;">Написать в чат клуба…</div>${SVG.mic}</div>
@@ -2500,15 +2406,15 @@ const SCREENS = {
     `
   },
 
-  // 18. RETENTION: DUNNING + PAUSE ON CANCEL
+  // 18. RETENTION: DUNNING + PRICE RETENTION ON CANCEL
   club_retention: {
-    crumb: "Удержание и пауза",
+    crumb: "Удержание и отмена",
     stage: "Зона 4 · Удержание (дни 25-35)",
-    title: "Срыв автосписания и мягкая отмена с паузой",
+    title: "Срыв автосписания и удержание стартовой цены 1 500 ₽",
     status: "tg",
     home: "tg-input",
-    see: "Два спокойных сценария в боте: грейс-период 3-5 дней при срыве карты (3 мягких сообщения, доступ сразу не закрываем) и кнопка «Моя подписка» с одним вопросом причины, паузой на 1 месяц и напоминанием про цену 1 500 ₽.",
-    why: "У 50+ часть списаний срывается из-за перевыпуска карты или лимита банка. Грейс-период спасает 20-40% оттока, а пауза на 1 месяц удерживает тех, кто уехал или занят.",
+    see: "Два спокойных сценария в боте: грейс-период 3-5 дней при срыве карты (3 мягких сообщения, доступ сразу не закрываем) и кнопка «Моя подписка» без лишней паузы: 1 экран с вопросом причины и напоминанием, что стартовая цена 1 500 ₽ сгорит, а повторный вход будет уже по 2 000 ₽ / 20 €.",
+    why: "У 50+ часть списаний срывается из-за перевыпуска карты или лимита банка, грейс-период спасает 20-40% оттока. Паузу на MVP не ставим, чтобы не плодить зависшие подписки и не резать выручку: вместо неё честно показываем потерю 500 ₽ в месяц (6 000 ₽ в год) при повторном заходе.",
     risk: "Отмена всегда остаётся в 1 клик, без скрытых кнопок и лишних уговоров.",
     defaultNext: () => { const i = (ROUTES.findIndex(r => r.id === state.routeId) + 1) % ROUTES.length; selectRoute(ROUTES[i].id); },
     actions: () => [
@@ -2534,14 +2440,10 @@ const SCREENS = {
           </div>
           <div class="tg-date-pill">Кнопка «Моя подписка» · отмена</div>
           <div class="tg-bubble tg-in">
-            <b>Подскажите, почему хотите поставить на паузу?</b><br>
-            1. Уезжаю или сейчас нет времени<br>
-            2. Трудно с телефона, нужна помощь<br>
-            3. Пока всё хорошо, сделаю перерыв<br><br>
-            Если уезжаете, можно нажать «Пауза на 1 месяц»: цена 1 500 ₽ за вами сохранится.
+            <b>Подскажите, почему решили отменить подписку?</b><br>1. Сейчас нет времени заниматься<br>2. Трудно с телефона, нужна помощь<br>3. Другая причина<br><br>Напоминаем: у вас закреплена стартовая цена <b>1 500 ₽ / мес навсегда</b> (или 15 €). При отмене она сгорит, и вернуться позже можно будет только по обычному тарифу <b>2 000 ₽ / мес</b> (20 €), это на 6 000 ₽ дороже за год.
           </div>
           <div class="tg-kb">
-            <button class="tg-ikb-btn green tap-target" onclick="go('club_inside')">Пауза на 1 месяц (цена 1 500 ₽ сохранится)</button>
+            <button class="tg-ikb-btn green tap-target" onclick="go('club_inside')">Остаться в клубе за 1 500 ₽</button>
             <button class="tg-ikb-btn tap-soft" onclick="const i=(ROUTES.findIndex(r=>r.id===state.routeId)+1)%ROUTES.length;selectRoute(ROUTES[i].id);">Отменить подписку в 1 клик</button>
             <button class="tg-ikb-btn solid tap-soft" onclick="const i=(ROUTES.findIndex(r=>r.id===state.routeId)+1)%ROUTES.length;selectRoute(ROUTES[i].id);">Маршрут пройден · следующая площадка →</button>
           </div>
