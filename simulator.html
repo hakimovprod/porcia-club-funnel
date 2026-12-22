@@ -466,7 +466,7 @@
     <span class="brand-pill">Симулятор пути клиента</span>
     <div>
       <div class="topbar-title">Путь клиента глазами 50+ · Рустам Усманов («Порция жизни»)</div>
-      <div class="topbar-sub">Живые фото Рустама · экраны «Запустить» в ТГ и ВК · накопительная лента чата · честная развилка ?start=pay</div>
+      <div class="topbar-sub">Живые фото Рустама · единый Telegram-клуб · накопительная лента чата · честная развилка ?start=pay</div>
     </div>
   </div>
   <div class="topbar-actions">
@@ -526,7 +526,7 @@ const SVG = {
 };
 
 const ROUTES = [
-  { id: "ig-reels", name: "Instagram Reels", sub: "Коммент → Директ (2 кнопки) → ТГ / ВК → Чат", badge: "524k + 45k · Главный кран", badgeClass: "b-hot", color: "#E4405F", ico: "IG", start: "ig_reels" },
+  { id: "ig-reels", name: "Instagram Reels", sub: "Коммент → Директ (1 кнопка) → ТГ-бот → Клуб", badge: "524k + 45k · Главный кран", badgeClass: "b-hot", color: "#E4405F", ico: "IG", start: "ig_reels" },
   { id: "ig-stories", name: "IG Stories + Шапка", sub: "Стикер / Слово / Шапка → Сайт → Сразу оплата", badge: "Быстрый вход 3 клика", badgeClass: "b-rf", color: "#C13584", ico: "ST", start: "ig_stories" },
   { id: "yt-shorts", name: "YouTube Shorts → Горизонт", sub: "Связанное видео → Комменты → Запустить → 4 боли", badge: "348k · до 1,26 млн", badgeClass: "b-hot", color: "#FF0000", ico: "YT", start: "yt_shorts" },
   { id: "yt-community", name: "YouTube «Сообщество»", sub: "Опрос → Прямая ссылка (1 клик)", badge: "Апгрейд 2026", badgeClass: "b-fix", color: "#CC0000", ico: "ОП", start: "yt_community" },
@@ -535,7 +535,7 @@ const ROUTES = [
   { id: "pin-flow", name: "Pinterest", sub: "Пин (Claim-домен) → «Перейти» → Сайт", badge: "30,9k · 1,2 млн показов", badgeClass: "b-rf", color: "#BD081C", ico: "PN", start: "pin_screen" },
   { id: "max-flow", name: "MAX (без VPN)", sub: "Пост с ссылкой + мультизакреп → Сайт", badge: "4,5k · РФ без VPN", badgeClass: "b-rf", color: "#5B5BFF", ico: "MX", start: "max_screen" },
   { id: "tg-warm", name: "Telegram + Старый бот", sub: "Inline-кнопка → Оффер · Мягкий разбуд", badge: "39,7k · Самые тёплые", badgeClass: "b-hot", color: "#26A5E4", ico: "TG", start: "tg_channel" },
-  { id: "vk-loop", name: "ВКонтакте (без VPN)", sub: "Закреп vk.me → «Начать» → Чат ВК → Заявка/Donut", badge: "Фикс ош. 901 · 100% ВК", badgeClass: "b-fix", color: "#0077FF", ico: "VK", start: "vk_clip" }
+  { id: "vk-loop", name: "ВКонтакте → Telegram", sub: "Клип / Меню → Статья ВК → ТГ-бот / Сайт", badge: "3,5k · Источник трафика", badgeClass: "b-rf", color: "#0077FF", ico: "VK", start: "vk_clip" }
 ];
 
 const PAINS = {
@@ -554,17 +554,14 @@ const state = {
   // Progressive stage inside unified Telegram chat:
   // "opener_choose" -> "lm" -> "offer" -> "followups" -> "pay_direct" -> "abandoned" -> "access"
   tgStage: "lm",
-  vkStage: "lm", // "lm" -> "offer" -> "pay_link"
   igDrawerOpen: false,
   igCommented: false,
   igSubscribed: false,
-  vkSubscribed: false,
   ytCommentsOpen: false,
   ytVoted: null,
   fbCommented: false,
   originCurrency: "rf",
-  paidFromWeb: false,
-  vkAccessMode: "salebot" // "salebot" | "donut"
+  paidFromWeb: false
 };
 
 function openTgBot(entryMode) {
@@ -584,7 +581,7 @@ function enterTgChatFromStart() {
 // Helper: scroll chat to bottom after render
 function scrollChatBottom() {
   setTimeout(() => {
-    const sc = document.querySelector(".tg-wallpaper, .vk-chat-bg");
+    const sc = document.querySelector(".tg-wallpaper");
     if (sc) sc.scrollTop = sc.scrollHeight;
   }, 30);
 }
@@ -697,7 +694,7 @@ const SCREENS = {
     stage: "Зона 1 · Автоответ в Директ + авто-проверка подписки",
     title: () => !state.igSubscribed
       ? "Шаг 1: Авто-проверка подписки на @usmanovv.rr (выход из «Запросов»)"
-      : "Шаг 2: Подписка подтверждена (24ч окно открыто!) → 2 URL-кнопки",
+      : "Шаг 2: Подписка подтверждена (24ч окно открыто!) → 1 URL-кнопка",
     status: "light",
     home: "light",
     see: "Если зритель из Reels ещё НЕ подписан на @usmanovv.rr, бот сначала просит подписаться и нажать «Я подписался», это выводит чат из «Запросов», растит блог 524k и открывает 24-часовое окно дожима в Директе. Подписанным кнопка приходит сразу.",
@@ -709,12 +706,11 @@ const SCREENS = {
     },
     actions: () => !state.igSubscribed
       ? [
-          { label: "Подписаться и проверить → (показать 2 кнопки)", fn: () => { state.igSubscribed = true; render(); } },
-          { label: "Уже подписан? Сразу показать 2 кнопки →", alt: true, fn: () => { state.igSubscribed = true; render(); } }
+          { label: "Подписаться и проверить → (показать кнопку)", fn: () => { state.igSubscribed = true; render(); } },
+          { label: "Уже подписан? Сразу показать кнопку →", alt: true, fn: () => { state.igSubscribed = true; render(); } }
         ]
       : [
-          { label: "1) Смотреть в Telegram → Экран «Запустить»", fn: () => openTgBot("tag") },
-          { label: "2) Открыть в ВК → Экран «Начать»", alt: true, fn: () => go("vk_start") },
+          { label: "Смотреть в Telegram → Экран «Запустить»", fn: () => openTgBot("tag") },
           { label: "Страховка: отвлёкся / не нажал → Дожим в Директе (+30 мин)", alt: true, fn: () => go("ig_rescue_dm") },
           { label: "Сбросить в «не подписан» (посмотреть шаг 1)", alt: true, fn: () => { state.igSubscribed = false; render(); } }
         ],
@@ -754,14 +750,13 @@ const SCREENS = {
                 <img src="${IMG_AVATAR}" class="ava-img" style="width:26px;height:26px;" />
                 <div style="max-width:84%;background:#efefef;border-radius:18px;overflow:hidden;border:1px solid #e2e8f0;">
                   <div style="padding:11px 13px;font-size:13px;line-height:1.42;color:#0f172a;">
-                    Спасибо! Держите бесплатный комплекс <b>«${p.code}»</b> (7 мин). Выберите, где удобнее смотреть, там же проходят живые эфиры клуба (ВК работает без VPN):
+                    Спасибо! Держите бесплатный комплекс <b>«${p.code}»</b> (7 мин). Нажмите кнопку ниже, там же проходят живые эфиры клуба:
                   </div>
                   <div class="tap-target" onclick="openTgBot('tag')" style="background:#fff;border-top:1px solid #e2e8f0;padding:11px;text-align:center;font-size:13.5px;font-weight:700;color:#26A5E4;">Смотреть в Telegram</div>
-                  <div class="tap-soft" onclick="go('vk_start')" style="background:#fff;border-top:1px solid #e2e8f0;padding:11px;text-align:center;font-size:13.5px;font-weight:700;color:#0077FF;">Открыть в ВК</div>
                 </div>
               </div>
               <div style="margin-left:34px;font-size:11px;color:#64748b;">
-                 2 встроенные URL-кнопки (до 20 символов) через невидимый 302-редирект (porcia-life.com/go/...) · сайт не открывается<br>24ч окно дожима активно (Страховка переходов)
+                 1 нативная URL-кнопка (до 20 символов) через невидимый 302-редирект (porcia-life.com/go/tg-spina) · сайт не открывается<br>24ч окно дожима активно (Страховка переходов)
               </div>
               <div class="tap-soft" onclick="go('ig_rescue_dm')" style="margin-left:34px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:700;line-height:1.35;">Страховка переходов: отвлёкся / не нажал → показать дожим в Директе (+30 мин)</div>
             ` : `
@@ -779,21 +774,20 @@ const SCREENS = {
     }
   },
 
-  // 3. IG RESCUE DM (+30 min inside open 24h window, ONLY TG, VK, or Club page!)
+  // 3. IG RESCUE DM (+30 min inside open 24h window: Telegram or Club page)
   ig_rescue_dm: {
     crumb: "Дожим в Директе (+30 мин)",
     stage: "Зона 1 · Страховка переходов · Спасение в 24ч окне",
-    title: "Отвлёкся или не открылось → ТГ или ВК (+ инфо о клубе)",
+    title: "Отвлёкся или не открылось → Telegram или сайт клуба",
     status: "light",
     home: "light",
-    see: "Мы не гадаем, почему человек не дошёл до видео (мог отвлечься, а мог глючить Telegram). Через 30 минут бот спокойно напоминает и даёт обе площадки клуба (Telegram и ВК без VPN) + ссылку почитать про сам клуб.",
-    why: "Лишний веб-плеер убрали, клуб живёт только в ТГ и ВК, поэтому ведём строго туда, где человек потом будет заниматься.",
+    see: "Мы не гадаем, почему человек не дошёл до видео (мог отвлечься, а мог не увидеть кнопку). Через 30 минут бот спокойно напоминает и даёт 2 кнопки: «Смотреть в Telegram» и «О клубе · 1 500 ₽».",
+    why: "Весь клуб живёт в едином закрытом Telegram-клубе, поэтому ведём сразу туда или на Одностраничник с подробным описанием и оплатой.",
     risk: "Отправляем 1 мягкое напоминание (+30 мин) и максимум ещё 1 (+18ч), с автостопом при переходе.",
     defaultNext: () => openTgBot("tag"),
     actions: () => [
-      { label: "Вариант 1: Открыть разминку в Telegram →", fn: () => openTgBot("tag") },
-      { label: "Вариант 2: Открыть разминку в ВК без VPN →", alt: true, fn: () => go("vk_start") },
-      { label: "Подробнее о клубе (Одностраничник) →", alt: true, fn: () => go("onepager") }
+      { label: "Смотреть в Telegram →", fn: () => openTgBot("tag") },
+      { label: "О клубе · 1 500 ₽ (Одностраничник) →", alt: true, fn: () => go("onepager") }
     ],
     render: () => {
       const p = PAINS[state.pain];
@@ -809,7 +803,7 @@ const SCREENS = {
           </div>
           <div style="flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:10px;background:#fff;overflow-y:auto;">
             <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:7px 10px;font-size:11px;color:#991b1b;">
-               <b>Сработала Страховка переходов:</b> не гадаем причину (забыл или не открылось), спокойно даём оба входа в площадки клуба!
+               <b>Сработала Страховка переходов:</b> не гадаем причину (забыл или отвлёкся), спокойно напоминаем о разминке и клубе!
             </div>
             <div style="text-align:center;font-size:11px;color:#94a3b8;">Сегодня 10:11 (+30 мин)</div>
             <div style="display:flex;align-items:flex-end;gap:8px;">
@@ -817,13 +811,10 @@ const SCREENS = {
               <div style="max-width:86%;background:#efefef;border-radius:18px;overflow:hidden;border:1px solid #e2e8f0;">
                 <div style="padding:11px 13px;font-size:13px;line-height:1.42;color:#0f172a;">
                   Здравствуйте! Вы недавно просили разминку <b>«${p.code}»</b>, вдруг отвлеклись или ссылка не открылась <br><br>
-                  Выберите, где вам удобнее смотреть (там же проходят живые эфиры клуба):
+                  Нажмите кнопку ниже, чтобы забрать видео в Telegram или почитать о клубе:
                 </div>
                 <div class="tap-target" onclick="openTgBot('tag')" style="background:#fff;border-top:1px solid #e2e8f0;padding:10px;text-align:center;font-size:13px;font-weight:700;color:#26A5E4;">
                   Смотреть в Telegram
-                </div>
-                <div class="tap-soft" onclick="go('vk_start')" style="background:#fff;border-top:1px solid #e2e8f0;padding:10px;text-align:center;font-size:13px;font-weight:700;color:#0077FF;">
-                  Открыть в ВК
                 </div>
                 <div class="tap-soft" onclick="go('onepager')" style="background:#fff;border-top:1px solid #e2e8f0;padding:10px;text-align:center;font-size:12.5px;font-weight:600;color:#475569;">
                   О клубе · 1 500 ₽
@@ -831,7 +822,7 @@ const SCREENS = {
               </div>
             </div>
             <div style="margin-left:34px;font-size:11px;color:#64748b;">
-               Повторно на 18-м часу окна (автостоп, если открыл ТГ или ВК)
+               Повторно на 18-м часу окна (автостоп после перехода)
             </div>
           </div>
           <div class="tg-bottom-bar" style="background:#fff;">
@@ -1066,7 +1057,7 @@ const SCREENS = {
               </div>
               <div style="font-size:12px;color:#475569;margin-bottom:5px;">2⃣ Кто уже готов, подробнее о клубе (1 500 ₽ / 15 €):</div>
               <div class="tap-soft" onclick="go('onepager')" style="background:#fff;border:1px solid #cbd5e1;color:#0f172a;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:700;">
-                 porcia-life.com (РФ через ТГ/ВК · Мир 15 €)
+                 porcia-life.com (РФ 1 500 ₽ · Мир 15 €)
               </div>
             </div>
             <div class="cmt-row">
@@ -1338,8 +1329,8 @@ const SCREENS = {
     status: "ok",
     home: "light",
     see: "Профиль группы с фото Рустама и крупной оранжевой кнопкой «Перейти на сайт» прямо под шапкой.",
-    why: "Официальная кнопка группы в ОК не штрафуется алгоритмом и ведёт на Одностраничник, где зритель 50+ из РФ выбирает ВК без VPN или Telegram.",
-    risk: "Обязательно держать на Одностраничнике заметную синюю кнопку «Через ВК без VPN».",
+    why: "Официальная кнопка группы в ОК не штрафуется алгоритмом и ведёт на Одностраничник, где зритель 50+ из РФ оплачивает 1 500 ₽ и попадает в единый закрытый Telegram-клуб.",
+    risk: "Важно держать рядом простую кнопку поддержки, чтобы зритель 50+ спокойно зашёл в Telegram-клуб за 10 секунд.",
     defaultNext: () => { state.originCurrency = "rf"; go("onepager"); },
     actions: () => [{ label: "Нажать кнопку «Перейти на сайт» → Одностраничник", fn: () => { state.originCurrency = "rf"; go("onepager"); } }],
     render: () => `
@@ -1363,7 +1354,7 @@ const SCREENS = {
         <div style="margin:10px;background:#fff;border-radius:12px;padding:12px;border:1px solid #e5e7eb;">
           <div style="font-size:11px;font-weight:800;color:#ea580c;margin-bottom:4px;"> Закреплённая Тема</div>
           <div style="font-size:12.5px;line-height:1.45;">
-            Все бесплатные разминки и живой клуб тренировок (1 500 ₽/мес, можно в ВК без VPN), по оранжевой кнопке выше или по ссылке:<br>
+            Все бесплатные разминки и живой клуб тренировок (1 500 ₽/мес, эфиры и записи в закрытом Telegram-клубе), по оранжевой кнопке выше или по ссылке:<br>
             <span class="tap-soft" onclick="state.originCurrency='rf';go('onepager')" style="color:#2563eb;font-weight:700;">porcia-life.com</span>
           </div>
         </div>
@@ -1431,7 +1422,7 @@ const SCREENS = {
     home: "light",
     see: "Полноценный экран канала «Порция жизни» в MAX: сверху мультизакреп, в ленте обычный пост кросспоста с кликабельной ссылкой porcia-life.com и превью-карточкой сайта.",
     why: "По правилам MAX 2026: inline-кнопки под постами работают только через подключённого бота-администратора. На MVP ради 4,5k не тратим время на 3-го бота, обычная кликабельная ссылка в посте + мультизакреп работают сразу. Бот MAX, резерв Фазы 2.",
-    risk: "Кросспост из ТГ в MAX занимает 2 минуты. Важно, чтобы ссылка вела на Одностраничник, где после оплаты можно выбрать ВК без VPN. Подписка: API-гейта нет → мягкий призыв подписаться в шапке.",
+    risk: "Кросспост из ТГ в MAX занимает 2 минуты. Ссылка ведёт на Одностраничник, после оплаты открывается доступ в единый закрытый Telegram-клуб. Подписка: API-гейта нет → мягкий призыв подписаться в шапке.",
     defaultNext: () => { state.originCurrency = "rf"; go("onepager"); },
     actions: () => [{ label: "Кликнуть ссылку porcia-life.com в посте → Одностраничник", fn: () => { state.originCurrency = "rf"; go("onepager"); } }],
     render: () => `
@@ -1459,11 +1450,11 @@ const SCREENS = {
             </div>
             <div style="padding:11px 12px;font-size:13px;line-height:1.45;">
               <b>Открываем запись в живой клуб тренировок!</b><br><br>
-              2 эфира в неделю по 30-40 мин, камеры включать не нужно, все записи остаются. Можно заниматься прямо в ВК без VPN или в Telegram.<br><br>
+              2 эфира в неделю по 30-40 мин, камеры включать не нужно, все записи остаются. Эфиры и общение проходят в одном закрытом Telegram-клубе.<br><br>
               Подробности и запись здесь 
               <div class="tap-target" onclick="state.originCurrency='rf';go('onepager')" style="margin-top:8px;background:#eef2ff;border-left:3px solid #4f46e5;border-radius:8px;padding:9px 10px;">
                 <div style="font-size:12.5px;font-weight:800;color:#4f46e5;text-decoration:underline;">https://porcia-life.com</div>
-                <div style="font-size:11.5px;color:#334155;margin-top:2px;">Клуб «Порция жизни» · 1 500 ₽/мес (ТГ или ВК без VPN)</div>
+                <div style="font-size:11.5px;color:#334155;margin-top:2px;">Клуб «Порция жизни» · 1 500 ₽/мес (Telegram-клуб)</div>
               </div>
               <div style="font-size:10.5px;color:#94a3b8;text-align:right;margin-top:6px;"> 1,9k · 09:40</div>
             </div>
@@ -1572,15 +1563,15 @@ const SCREENS = {
     `
   },
 
-  // 11. ONE-PAGER (DIRECT 1-CLICK PAYMENT -> THANK YOU PAGE -> CHOOSE TG OR VK!)
+  // 11. ONE-PAGER (DIRECT 1-CLICK PAYMENT -> THANK YOU PAGE -> TELEGRAM CLUB)
   onepager: {
     crumb: "Одностраничник",
     stage: "Зона 2 · Продающий одностраничник (не .ru)",
     title: "Оплата в 1 клик (без лишней петли в бота ДО оплаты!)",
     status: "light",
     home: "light",
-    see: "Крупный мобильный экран для 45-65+. Всего 2 главные кнопки оплаты: РФ (1 500 ₽, сразу форма карты/СБП!) и Мир (15 €, сразу @Tribute). Выбор «войти через Telegram или ВК без VPN» идёт уже После оплаты на Thank You Page!",
-    why: "Огромное Упрощение Конверсии: раньше мы гнали готового покупателя с сайта сначала в ТГ нажимать «Запустить», потом обратно в браузер на кассу (+4 лишних шага = −30-40% оплат). Теперь деньги принимаем сразу в 1 клик, а на Thank You Page (и на почте) человек спокойно выбирает ТГ или ВК!",
+    see: "Крупный мобильный экран для 45-65+. Всего 2 главные кнопки оплаты: РФ (1 500 ₽, сразу форма карты/СБП!) и Мир (15 €, сразу @Tribute). Сразу после оплаты на Thank You Page появляется крупная кнопка входа в закрытый Telegram-клуб!",
+    why: "Огромное упрощение конверсии: раньше мы гнали готового покупателя с сайта сначала в ТГ нажимать «Запустить», потом обратно в браузер на кассу (+4 лишних шага = −30-40% оплат). Теперь деньги принимаем сразу в 1 клик, а на Thank You Page (и на почте) человек забирает доступ в Telegram!",
     risk: "Домен строго НЕ .ru (porcia-life.com), чтобы без сбоев открывалось из Украины (37% FB), Европы и США.",
     defaultNext: () => state.originCurrency === "eu" ? go("checkout_eu") : (state.paidFromWeb = true, go("lead_form")),
     actions: () => [
@@ -1616,7 +1607,7 @@ const SCREENS = {
              Европа / Украина / США · 15 € (@Tribute)
           </button>
           <div style="font-size:11px;color:#475569;text-align:center;line-height:1.4;margin-top:4px;">
-            Сразу после оплаты вы выберете удобную площадку: <b>Telegram</b> или <b>ВКонтакте без VPN</b> (доступ придёт за 10 сек + дубль на почту).
+            Сразу после оплаты вы получите доступ в закрытый <b>Telegram-клуб</b> (за 10 сек + дубль на почту).
           </div>
         </div>
       </div>
@@ -1678,16 +1669,15 @@ const SCREENS = {
   thank_you_web: {
     crumb: "Thank You Page",
     stage: "Зона 3 · Сразу после оплаты на сайте",
-    title: "Оплата прошла! Выбор: забрать доступ в ТГ или ВК",
+    title: "Оплата прошла! Забрать доступ в Telegram-клуб",
     status: "light",
     home: "light",
-    see: "Деньги уже в кассе! Человек видит экран поздравления с двумя огромными кнопками входа, выбирает Telegram или ВКонтакте без VPN, плюс дубль ссылки улетел на почту.",
-    why: "Кнопка «Забрать доступ в Telegram» передаёт номер оплаченного заказа (?start=paid_9481) в бота, бот сверяет вебхук оплаты и за 1 секунду выдаёт одноразовую invite-ссылку!",
+    see: "Деньги уже в кассе! Человек видит экран поздравления с одной крупной кнопкой входа в закрытый Telegram-клуб, плюс дубль ссылки улетел на почту и рядом контакт поддержки.",
+    why: "Кнопка «Забрать доступ в Telegram-клуб» передаёт номер оплаченного заказа (?start=paid_9481) в бота, бот сверяет вебхук оплаты и за 1 секунду выдаёт одноразовую invite-ссылку!",
     risk: "Рядом кнопка живой поддержки: если человек 60+ не понял куда нажать, он пишет в 1 клик и его заводят вручную.",
     defaultNext: () => { state.tgEntryMode = "pay"; state.tgStage = "access"; go("tg_chat"); scrollChatBottom(); },
     actions: () => [
-      { label: "Вариант 1: Забрать доступ в Telegram →", fn: () => { state.tgEntryMode = "pay"; state.tgStage = "access"; go("tg_chat"); scrollChatBottom(); } },
-      { label: "Вариант 2: Забрать доступ в ВК без VPN →", alt: true, fn: () => { state.vkAccessMode = "salebot"; go("vk_join"); } }
+      { label: "Забрать доступ в Telegram-клуб →", fn: () => { state.tgEntryMode = "pay"; state.tgStage = "access"; go("tg_chat"); scrollChatBottom(); } }
     ],
     render: () => `
       <div style="display:flex;flex-direction:column;height:100%;background:#f8fafc;">
@@ -1700,13 +1690,10 @@ const SCREENS = {
           <div style="width:60px;height:60px;border-radius:50%;background:#dcfce7;color:#16a34a;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;"></div>
           <div style="font-size:20px;font-weight:800;margin-bottom:6px;">Оплата прошла! </div>
           <div style="font-size:13px;color:#475569;line-height:1.45;margin-bottom:20px;">
-            Заказ #9481 оплачен · цена <b>1 500 ₽/мес</b> закреплена навсегда.<br>Выберите, где вам удобнее смотреть живые эфиры и записи:
+            Заказ #9481 оплачен · цена <b>1 500 ₽/мес</b> закреплена навсегда.<br>Живые эфиры, записи и ответы Рустама ждут вас в закрытом Telegram-клубе:
           </div>
           <button class="lp-cta tap-target" style="background:#26A5E4;font-size:14.5px;padding:14px;" onclick="state.tgEntryMode='pay';state.tgStage='access';go('tg_chat');scrollChatBottom();">
-             Забрать доступ в Telegram
-          </button>
-          <button class="lp-cta tap-soft" style="background:#0077FF;font-size:14px;padding:13px;" onclick="state.vkAccessMode='salebot';go('vk_join')">
-             Забрать доступ в ВК без VPN
+             Забрать доступ в Telegram-клуб
           </button>
           <div style="font-size:11.5px;color:#64748b;margin-top:10px;line-height:1.4;">
              Дубль этой ссылки уже отправлен на ваш e-mail.<br>
@@ -2040,20 +2027,19 @@ const SCREENS = {
     }
   },
 
-  // 14. VK CLIP -> VK "Начать" SCREEN -> VK CHAT -> VK JOIN/DONUT
+  // 14. VK CLIP -> NATIVE VK ARTICLE -> TG BOT OR ONEPAGER (TRAFFIC SOURCE ONLY)
   vk_clip: {
     crumb: "VK Клип",
-    stage: "Зона 1 · ВКонтакте (100% внутри ВК без VPN)",
-    title: "Закреп vk.me/porcia_zizni + публичный ответ бота",
+    stage: "Зона 1 · ВКонтакте (источник трафика → ТГ / сайт)",
+    title: "Чистый клип без внешней ссылки → Статья / Меню группы",
     status: "overlay",
     home: "dark",
-    see: "Реальный ролик Рустама в VK Клипах. В комментариях сверху закреплена прямая внутренняя ссылка vk.me/porcia_zizni. Если человек пишет слово Спина, бот отвечает публично в ветке комментариев.",
-    why: "Фикс ошибки 901: ВК запрещает сообществу писать первым в ЛС после комментария! Зато внутренние ссылки vk.me кликабельны и не режут охваты.",
-    risk: "Следующий шаг покажет реальный экран «Начать» в ЛС ВК, именно он даёт разрешение на переписку.",
-    defaultNext: () => go("vk_start"),
+    see: "Реальный ролик Рустама в VK Клипах без прямой ссылки t.me в описании. В закрепе и шапке группы стоит призыв открыть Статью или Меню «Порция жизни».",
+    why: "ВКонтакте режет охват за прямые внешние ссылки t.me в постах и клипах. Поэтому ведём зрителя внутри ВК в нативную Статью, а оттуда в единый ТГ-бот или на Одностраничник.",
+    risk: "Отдельного бота в ВК и второго клуба не держим: вся оплата, эфиры и записи живут в одном закрытом Telegram-клубе.",
+    defaultNext: () => go("vk_article"),
     actions: () => [
-      { label: "Кликнуть vk.me/porcia_zizni → Экран «Начать» в ВК", fn: () => go("vk_start") },
-      { label: "Ветка 2: Меню группы → Нативная Статья ВК", alt: true, fn: () => go("vk_article") }
+      { label: "Открыть Статью / Меню группы ВК →", fn: () => go("vk_article") }
     ],
     render: () => `
       <div style="display:flex;flex-direction:column;height:100%;background:#000;">
@@ -2061,24 +2047,22 @@ const SCREENS = {
           <div class="video-grad-top"></div>
           <div class="video-grad-bot"></div>
           <div style="position:relative;z-index:5;padding:42px 14px 0;display:flex;justify-content:space-between;align-items:center;color:#fff;">
-            <span style="font-size:14px;font-weight:800;">VK Клипы · без VPN</span>
+            <span style="font-size:14px;font-weight:800;">VK Клипы · Порция жизни</span>
             <span class="tap-soft" onclick="go('vk_article')" style="font-size:11px;font-weight:700;background:rgba(0,119,255,0.88);padding:4px 10px;border-radius:99px;">Статья ВК ↗</span>
+          </div>
+          <div style="position:absolute;bottom:14px;left:12px;right:60px;z-index:5;color:#fff;font-size:12.5px;line-height:1.35;text-shadow:0 1px 4px rgba(0,0,0,0.8);">
+            <b>@porcia_zizni</b><br>Мягкая разминка для поясницы без нагрузки на колени. Без внешних ссылок в описании.
           </div>
         </div>
         <div class="drawer">
           <div class="drawer-handle"></div>
-          <div style="text-align:center;font-size:12px;font-weight:700;margin-bottom:8px;">Комментарии VK Клипа</div>
-          <div style="background:#1e293b;border:1px solid #3b82f6;border-radius:11px;padding:9px 10px;margin-bottom:9px;">
+          <div style="text-align:center;font-size:12px;font-weight:700;margin-bottom:8px;">Закреп и меню группы ВК</div>
+          <div style="background:#1e293b;border:1px solid #3b82f6;border-radius:11px;padding:9px 10px;margin-bottom:6px;">
             <div style="font-size:10px;font-weight:800;color:#60a5fa;margin-bottom:3px;">Закреплённый Комментарий Автора</div>
-            <div style="font-size:12px;line-height:1.38;margin-bottom:7px;">Забрать бесплатную разминку прямо в сообщениях ВК:</div>
-            <div class="tap-target" onclick="go('vk_start')" style="background:#0077FF;color:#fff;padding:8px 10px;border-radius:8px;font-size:12px;font-weight:800;text-align:center;">
-              vk.me/porcia_zizni (Открыть в ВК)
+            <div style="font-size:12px;line-height:1.38;margin-bottom:7px;">Полное видео-описание, бесплатная разминка и запись в клуб ждут в меню / Статье группы «Порция жизни»:</div>
+            <div class="tap-target" onclick="go('vk_article')" style="background:#0077FF;color:#fff;padding:8px 10px;border-radius:8px;font-size:12px;font-weight:800;text-align:center;">
+              Открыть Статью / Меню группы ВК →
             </div>
-          </div>
-          <div class="cmt-row"><div class="cmt-ava-txt">ИР</div><div><b>Ирина К.</b> Спина</div></div>
-          <div class="cmt-row" style="margin-left:24px;">
-            <img src="${IMG_AVATAR}" class="ava-img" style="width:24px;height:24px;" />
-            <div><b>Порция жизни</b> Ирина, забирайте разминку тут → <span class="tap-soft" onclick="go('vk_start')" style="color:#60a5fa;text-decoration:underline;">vk.me/porcia_zizni</span><div style="font-size:10px;color:#94a3b8;">Публичный ответ бота (обход ошибки 901)</div></div>
           </div>
         </div>
       </div>
@@ -2087,21 +2071,21 @@ const SCREENS = {
 
   vk_article: {
     crumb: "Статья ВК",
-    stage: "Зона 1 · Нативная Статья ВК",
-    title: "Мини-лендинг внутри приложения ВК (без браузера)",
+    stage: "Зона 1 · Нативная Статья ВК (перелив в ТГ / сайт)",
+    title: "Нативная Статья ВК: 2 кнопки → ТГ-бот и Одностраничник",
     status: "light",
     home: "light",
-    see: "Из шапки/меню группы открывается нативная Статья ВК с фото Рустама, 4 фактами и кнопками входа.",
-    why: "Аудитория 50+ остаётся внутри привычного приложения ВК без VPN и внешних ссылок.",
-    risk: "Два варианта оплаты: через ЛС бота ВК (Salebot + ЮKassa/Продамус) или напрямую через VK Donut.",
-    defaultNext: () => go("vk_start"),
+    see: "Из шапки, меню или закрепа группы открывается нативная Статья ВК с видео Рустама, 4 фактами и ценой 1 500 ₽ навсегда. Внутри 2 кнопки: в Telegram-бот за разминкой и на Одностраничник клуба.",
+    why: "Статья внутри ВК не теряет охваты ленты, а переход в Telegram-бот идёт через нейтральный 302-редирект (porcia-life.com/go/tg-vk).",
+    risk: "Все эфиры, записи и оплата живут в едином закрытом Telegram-клубе, поэтому обе кнопки выводят туда напрямую или через сайт.",
+    defaultNext: () => openTgBot("choose"),
     actions: () => [
-      { label: "Кнопка «Вступить через ЛС ВК» → Экран «Начать»", fn: () => go("vk_start") },
-      { label: "Или сразу VK Donut · 1 500 ₽/мес →", alt: true, fn: () => { state.vkAccessMode = "donut"; go("vk_join"); } }
+      { label: "Забрать разминку в Telegram →", fn: () => openTgBot("choose") },
+      { label: "Открыть сайт клуба · 1 500 ₽ →", alt: true, fn: () => { state.originCurrency = "rf"; go("onepager"); } }
     ],
     render: () => `
       <div style="background:#fff;height:100%;padding:14px;">
-        <div style="font-size:10.5px;font-weight:800;color:#0077FF;margin-bottom:5px;">Статья Вконтакте · Порция Жизни</div>
+        <div style="font-size:10.5px;font-weight:800;color:#0077FF;margin-bottom:5px;">Статья ВКонтакте · Порция Жизни</div>
         <div style="font-size:18.5px;font-weight:800;line-height:1.22;margin-bottom:9px;">Закрытый клуб живых тренировок Рустама Усманова</div>
         <div class="lp-hero-video" style="height:130px;">
           <img src="${IMG_WIDE}" />
@@ -2113,151 +2097,14 @@ const SCREENS = {
           <div class="lp-fact"> Записи остаются</div>
           <div class="lp-fact"> 1 500 ₽ навсегда</div>
         </div>
-        <button class="lp-cta tap-target" style="background:#0077FF;" onclick="go('vk_start')">
-           Забрать разминку и вступить (ЛС ВК)
+        <button class="lp-cta tap-target" style="background:#26A5E4;" onclick="openTgBot('choose')">
+          Забрать разминку в Telegram
         </button>
-        <button class="lp-cta tap-soft" style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;" onclick="state.vkAccessMode='donut';go('vk_join')">
-           Оформить через VK Donut · 1 500 ₽/мес
+        <button class="lp-cta tap-soft" style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;" onclick="state.originCurrency='rf';go('onepager')">
+          Открыть сайт клуба · 1 500 ₽
         </button>
-      </div>
-    `
-  },
-
-  vk_start: {
-    crumb: "ВК · Кнопка «Начать»",
-    stage: "Зона 2 · Обязательный экран ЛС ВК (разрешение)",
-    title: "Кнопка «Начать» снимает ошибку 901 и открывает ЛС",
-    status: "light",
-    home: "light",
-    see: "ВОТ Реальный ШАГ Вконтакте: после клика по vk.me открывается пустой диалог с группой «Порция жизни» и крупная синяя кнопка «Начать» внизу экрана.",
-    why: "Именно нажатие «Начать» юридически и технически даёт нашему боту разрешение писать пользователю в ЛС (ошибка 901 больше не возникает!) и запускает выдачу разминки.",
-    risk: "Просто, привычно, 1 клик, без VPN.",
-    defaultNext: () => { state.vkSubscribed = false; state.vkStage = "lm"; go("vk_chat"); scrollChatBottom(); },
-    actions: () => [{ label: "Нажать «Начать» → Проверка подписки ВК (groups.isMember)", fn: () => { state.vkSubscribed = false; state.vkStage = "lm"; go("vk_chat"); scrollChatBottom(); } }],
-    render: () => `
-      <div style="display:flex;flex-direction:column;height:100%;background:#ebedf0;">
-        <div class="vk-nav">
-          ${SVG.back}
-          <img src="${IMG_AVATAR}" class="ava-img" style="width:34px;height:34px;" />
-          <div><div style="font-size:13.5px;font-weight:800;">Порция жизни</div><div style="font-size:11px;color:#0077FF;">сообщество</div></div>
-        </div>
-        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
-          <img src="${IMG_AVATAR}" class="ava-img" style="width:74px;height:74px;margin-bottom:12px;border:3px solid #fff;" />
-          <div style="font-size:15px;font-weight:800;margin-bottom:6px;">Порция жизни · Рустам Усманов</div>
-          <div style="font-size:12.5px;color:#475569;line-height:1.45;">Нажмите кнопку <b>«Начать»</b> внизу, чтобы сразу получить бесплатную разминку и приглашение в клуб прямо здесь в ВК.</div>
-        </div>
-        <div class="tg-start-footer">
-          <button class="tg-start-btn tap-target" style="background:#0077FF;" onclick="state.vkSubscribed=false;state.vkStage='lm';go('vk_chat');scrollChatBottom();">Начать</button>
-        </div>
-      </div>
-    `
-  },
-
-  vk_chat: {
-    crumb: "Бот ЛС ВК",
-    stage: "Зона 2 · Диалог с ботом ВКонтакте",
-    title: () => !state.vkSubscribed
-      ? "Авто-проверка подписки (groups.isMember) → 1 клик"
-      : (state.vkStage === "lm" ? "Видео-разминка прямо в ЛС ВК" : "Оффер 1 500 ₽ + 3 дожима в ЛС ВК"),
-    status: "light",
-    home: "light",
-    see: "После нажатия «Начать» бот делает авто-проверку подписки (groups.isMember): если зритель ещё не подписан на группу «Порция жизни», показываем 1 кнопку подписки внутри ВК, и сразу после клика отдаём разминку и оффер 1 500 ₽/мес без перехода в Telegram.",
-    why: "Внутри ВК подписка проходит без смены приложения (в 1 клик), а проверка groups.isMember даёт бесплатный рост сообщества. После оплаты РФ: Salebot автоодобряет заявку по vk_id, либо работает VK Donut.",
-    risk: "Если уже подписан, проверка проходит незаметно и разминка приходит сразу!",
-    defaultNext: () => {
-      if (!state.vkSubscribed) { state.vkSubscribed = true; render(); scrollChatBottom(); }
-      else if (state.vkStage === "lm") { state.vkStage = "offer"; render(); scrollChatBottom(); }
-      else { state.originCurrency = "rf"; state.vkAccessMode = "salebot"; go("checkout_rf"); }
-    },
-    actions: () => !state.vkSubscribed
-      ? [{ label: "Подписаться на сообщество → Получить разминку", fn: () => { state.vkSubscribed = true; render(); scrollChatBottom(); } }]
-      : (state.vkStage === "lm"
-          ? [{ label: "Кнопка под видео / +2 мин → Оффер в ЛС ВК", fn: () => { state.vkStage = "offer"; render(); scrollChatBottom(); } }]
-          : [
-              { label: "Вариант 1 (Salebot): Оплата РФ 1 500 ₽ → Автоодобрение в ВК", fn: () => { state.originCurrency = "rf"; state.vkAccessMode = "salebot"; go("checkout_rf"); } },
-              { label: "Вариант 2 (BotHelp): VK Donut · 1 500 ₽ прямо в ВК", alt: true, fn: () => { state.vkAccessMode = "donut"; go("vk_join"); } }
-            ]),
-    render: () => `
-      <div style="display:flex;flex-direction:column;height:100%;">
-        <div class="vk-nav">
-          ${SVG.back}
-          <img src="${IMG_AVATAR}" class="ava-img" style="width:34px;height:34px;" />
-          <div><div style="font-size:13.5px;font-weight:800;">Порция жизни</div><div style="font-size:11px;color:${state.vkSubscribed ? "#16a34a" : "#0077FF"};">${state.vkSubscribed ? " Подписан · vk_id привязан" : "проверка подписки (groups.isMember)"}</div></div>
-        </div>
-        <div class="vk-chat-bg">
-          <div class="vk-out">Начать</div>
-          ${!state.vkSubscribed ? `
-            <div class="vk-in">
-              Рад вам! Чтобы я мог присылать бесплатные разминки и напоминания об эфирах, подпишитесь на сообщество <b>«Порция жизни»</b> 
-            </div>
-            <button class="tg-ikb-btn solid tap-target" style="width:89%;background:#0077FF;" onclick="state.vkSubscribed=true;render();scrollChatBottom();"> Подписаться на сообщество</button>
-          ` : `
-            <div class="vk-in" style="background:#f0fdf4;border:1px solid #bbf7d0;font-size:12px;color:#166534;">
-               Подписка подтверждена (<code>groups.isMember = 1</code>)!
-            </div>
-            <div class="vk-in">
-              Здравствуйте!  Держите вашу разминку для поясницы (7 мин), смотрите прямо здесь в ВК:
-              <div style="margin-top:7px;height:126px;border-radius:10px;overflow:hidden;position:relative;background:#0f172a;">
-                <img src="${IMG_WIDE}" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.82);" />
-                <div class="play-circle" style="width:38px;height:38px;">${SVG.play}</div>
-                <div style="position:absolute;bottom:6px;left:8px;background:rgba(0,0,0,0.68);color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;">VK Видео · Спина 07:12</div>
-              </div>
-            </div>
-            ${state.vkStage === "lm" ? `
-              <button class="tg-ikb-btn solid tap-target" style="width:89%;background:#0077FF;" onclick="state.vkStage='offer';render();scrollChatBottom();">Хочу в живой клуб → (+2 мин)</button>
-            ` : `
-              <div class="vk-in">
-                <b>Клуб живых тренировок «Порция жизни» в ВК</b><br><br>
-                 2 живых эфира в неделю (без VPN, камеры выкл.)<br>
-                 Записи остаются навсегда<br>
-                 <b>1 500 ₽/мес навсегда</b> для 1-го потока
-              </div>
-              <button class="tg-ikb-btn solid tap-target" style="width:89%;background:#0077FF;" onclick="state.originCurrency='rf';state.vkAccessMode='salebot';go('checkout_rf')">Вступить · 1 500 ₽/мес (Касса РФ)</button>
-              <button class="tg-ikb-btn tap-soft" style="width:89%;color:#166534;" onclick="state.vkAccessMode='donut';go('vk_join')">Или через VK Donut (автодоступ)</button>
-            `}
-          `}
-        </div>
-        <div class="tg-bottom-bar">${SVG.clip}<div style="flex:1;background:#fff;border:1px solid #cbd5e1;border-radius:99px;padding:7px 12px;font-size:12.5px;color:#94a3b8;">Сообщение</div>${SVG.mic}</div>
-      </div>
-    `
-  },
-
-  vk_join: {
-    crumb: "Доступ в ВК-клуб",
-    stage: "Зона 3 · Автовыдача доступа ВКонтакте",
-    title: () => state.vkAccessMode === "donut" ? "VK Donut: оплата и доступ в 1 клик внутри ВК" : "Salebot: кнопка «Подать заявку» → автоодобрение за 5 сек",
-    status: "light",
-    home: "light",
-    see: "Показаны оба рабочих сценария входа в закрытый ВК-клуб: либо автоодобрение заявки через Salebot по vk_id, либо встроенная подписка VK Donut (10% комиссия, 0 костылей).",
-    why: "У BotHelp нет штатного автоодобрения заявок в закрытую группу ВК. Поэтому как только зайдём в доступы Рустама, сразу выберем нужный из этих двух вариантов.",
-    risk: "При VK Donut самозанятый пробивает чеки в «Мой налог» до 9-го числа следующего месяца (налог 4% с полученной суммы).",
-    defaultNext: () => go("club_inside"),
-    actions: () => [
-      { label: "Перейти внутрь клуба «Порция жизни» →", fn: () => go("club_inside") },
-      { label: state.vkAccessMode === "donut" ? "Переключить на вариант Salebot (заявка)" : "Переключить на вариант VK Donut", alt: true, fn: () => { state.vkAccessMode = state.vkAccessMode === "donut" ? "salebot" : "donut"; render(); } }
-    ],
-    render: () => `
-      <div style="background:#f2f3f5;height:100%;">
-        <div style="height:112px;position:relative;overflow:hidden;">
-          <img src="${IMG_WIDE}" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.65);" />
-          <div style="position:absolute;inset:0;padding:12px;display:flex;align-items:flex-end;gap:10px;color:#fff;">
-            <img src="${IMG_AVATAR}" class="ava-img" style="width:52px;height:52px;border:2px solid #fff;" />
-            <div>
-              <div style="font-size:15px;font-weight:800;">Закрытый клуб «Порция жизни»</div>
-              <div style="font-size:11px;opacity:.92;">${state.vkAccessMode === "donut" ? "VK Donut · подписка 1 500 ₽/мес" : "Частная группа ВК · автоодобрение Salebot"}</div>
-            </div>
-          </div>
-        </div>
-        <div style="background:#fff;padding:16px;margin:10px;border-radius:14px;border:1px solid #e2e8f0;text-align:center;">
-          ${state.vkAccessMode === "donut" ? `
-            <div style="font-size:12px;font-weight:800;color:#7c3aed;margin-bottom:6px;"> Вариант VK DONUT (если у Рустама BotHelp)</div>
-            <div style="font-size:13px;color:#334155;line-height:1.45;margin-bottom:14px;">Встроенная подписка ВКонтакте: автосписание 1 500 ₽/мес, мгновенный доступ к эфирам и записям, автоматический кик при отмене.</div>
-            <button class="lp-cta tap-target" style="background:#0077FF;" onclick="go('club_inside')"> Поддержать автора · 1 500 ₽/мес → Войти</button>
-          ` : `
-            <div style="font-size:12px;font-weight:800;color:#16a34a;margin-bottom:6px;"> Вариант SALEBOT (после оплаты ЮKassa/Продамус)</div>
-            <div style="font-size:13px;color:#334155;line-height:1.45;margin-bottom:14px;">Оплата прошла! Нажмите «Подать заявку», бот Salebot за 5 секунд сверит ваш <code>vk_id</code> и автоматически одобрит вход.</div>
-            <button class="lp-cta tap-target" style="background:#16a34a;" onclick="go('club_inside')"> Подать заявку → Заявка одобрена (5 сек)!</button>
-          `}
+        <div style="font-size:10.5px;color:#64748b;text-align:center;line-height:1.35;margin-top:4px;">
+          Переход в бот через 302-редирект porcia-life.com/go/tg-vk
         </div>
       </div>
     `
@@ -2270,18 +2117,16 @@ const SCREENS = {
     title: "Подписка 1 500 ₽/мес + проверка брошенной оплаты",
     status: "light",
     home: "light",
-    see: "Простая форма оплаты картой РФ / СБП с привязанным tg_id или vk_id. После успешной оплаты в браузере открывается Thank You Page, а в бот за 10 сек прилетает ссылка входа.",
+    see: "Простая форма оплаты картой РФ / СБП с привязанным tg_id. После успешной оплаты в браузере открывается Thank You Page с входом в закрытый Telegram-клуб, а в бот за 10 сек прилетает invite-ссылка.",
     why: "Если Продамус Рустама базовый без рекуррентов, ставим ЮKassa (0 ₽ вход, ~3,5% + ~1,2% авточек, рекурренты для самозанятых по согласованию). Робокасса исключена.",
     risk: "Нажми красную кнопку «Сорвалась СМС», чтобы увидеть сообщение спасения в чате бота через 30 минут!",
     defaultNext: () => {
       if (state.paidFromWeb) { state.paidFromWeb = false; go("thank_you_web"); }
-      else if (state.routeId === "vk-loop") { state.vkAccessMode = "salebot"; go("vk_join"); }
       else { state.tgStage = "access"; go("tg_chat"); scrollChatBottom(); }
     },
     actions: () => [
       { label: "Оплата прошла  → Thank You / Доступ за 10 сек", fn: () => {
         if (state.paidFromWeb) { state.paidFromWeb = false; go("thank_you_web"); }
-        else if (state.routeId === "vk-loop") { state.vkAccessMode = "salebot"; go("vk_join"); }
         else { state.tgStage = "access"; go("tg_chat"); scrollChatBottom(); }
       }},
       { label: "Сорвалась СМС  → Спасение через +30 мин в боте", alt: true, fn: () => { state.paidFromWeb = false; state.tgStage = "abandoned"; go("tg_chat"); scrollChatBottom(); } }
@@ -2300,7 +2145,7 @@ const SCREENS = {
             <div style="font-size:11.5px;color:#16a34a;font-weight:600;margin-bottom:14px;"> Автопродление · отмена в 1 клик в боте · чек НПД</div>
             <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px;"> <b>2202 •••• •••• 4819</b> · МИР / Сбер / Т-Банк</div>
             <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:9px;margin-bottom:14px;font-size:12px;color:#166534;font-weight:700;text-align:center;"> Или быстрая оплата по СБП</div>
-            <button class="lp-cta tap-target" style="background:#16a34a;font-size:14px;" onclick="if(state.paidFromWeb){state.paidFromWeb=false;go('thank_you_web');}else if(state.routeId==='vk-loop'){state.vkAccessMode='salebot';go('vk_join');}else{state.tgStage='access';go('tg_chat');scrollChatBottom();}">
+            <button class="lp-cta tap-target" style="background:#16a34a;font-size:14px;" onclick="if(state.paidFromWeb){state.paidFromWeb=false;go('thank_you_web');}else{state.tgStage='access';go('tg_chat');scrollChatBottom();}">
                Оплатить 1 500 ₽ (Оплата прошла)
             </button>
             <button class="lp-cta tap-soft" style="background:#fef2f2;color:#dc2626;border:1px solid #fecaca;font-size:12px;margin-bottom:0;" onclick="state.tgStage='abandoned';go('tg_chat');scrollChatBottom();">
@@ -2355,7 +2200,7 @@ const SCREENS = {
   // 17. INSIDE CLUB
   club_inside: {
     crumb: "Внутри клуба",
-    stage: "Зона 4 · Внутри закрытого клуба (ТГ и ВК)",
+    stage: "Зона 4 · Внутри закрытого Telegram-клуба",
     title: "Приветствие, эфиры, чек-ин и тема следующего месяца",
     status: "tg",
     home: "tg-input",
@@ -2372,7 +2217,7 @@ const SCREENS = {
       <div style="display:flex;flex-direction:column;height:100%;">
         <div class="tg-nav">
           <div style="display:flex;align-items:center;gap:4px;color:#007aff;font-size:13px;font-weight:600;">${SVG.back} Чаты</div>
-          <div style="text-align:center;"><div style="font-size:14px;font-weight:800;">Клуб «Порция жизни»</div><div style="font-size:11px;color:#64748b;">закрытый клуб · ТГ и ВК</div></div>
+          <div style="text-align:center;"><div style="font-size:14px;font-weight:800;">Клуб «Порция жизни»</div><div style="font-size:11px;color:#64748b;">закрытый Telegram-клуб</div></div>
           <img src="${IMG_AVATAR}" class="ava-img" style="width:32px;height:32px;" />
         </div>
         <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:6px 12px;display:flex;align-items:center;gap:8px;font-size:11.5px;flex-shrink:0;">
@@ -2458,7 +2303,7 @@ const SCREENS = {
 // ENGINE
 // =========================================================================
 function currentScreenId() { return state.history[state.history.length - 1]; }
-function go(sid) { if (currentScreenId() !== sid) state.history.push(sid); render(); if (sid === "tg_chat" || sid === "vk_chat") scrollChatBottom(); }
+function go(sid) { if (currentScreenId() !== sid) state.history.push(sid); render(); if (sid === "tg_chat") scrollChatBottom(); }
 function jumpToHistory(idx) { state.history = state.history.slice(0, idx + 1); render(); }
 
 function selectRoute(routeId) {
@@ -2468,17 +2313,14 @@ function selectRoute(routeId) {
   state.pain = "spina";
   state.tgEntryMode = (r.id === "ig-reels" || r.id === "fb-flow") ? "tag" : (r.id === "tg-warm" ? "offer" : "choose");
   state.tgStage = "lm";
-  state.vkStage = "lm";
   state.igDrawerOpen = false;
   state.igCommented = false;
   state.igSubscribed = false;
-  state.vkSubscribed = false;
   state.ytCommentsOpen = false;
   state.ytVoted = null;
   state.fbCommented = false;
   state.originCurrency = (r.id === "fb-flow") ? "eu" : "rf";
   state.paidFromWeb = false;
-  state.vkAccessMode = "salebot";
   render();
 }
 
@@ -2544,7 +2386,7 @@ function render() {
   document.getElementById("homeBar").className = "home-bar " + (scr.home || (scr.status === "dark" ? "dark" : "light"));
   const body = document.getElementById("screenBody");
   body.innerHTML = scr.render();
-  if (sid !== "tg_chat" && sid !== "vk_chat") body.scrollTop = 0;
+  if (sid !== "tg_chat") body.scrollTop = 0;
   renderInspector(scr);
   document.getElementById("btnBack").disabled = state.history.length <= 1;
 }
